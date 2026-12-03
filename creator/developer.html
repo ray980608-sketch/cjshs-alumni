@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>網站開發與製作人 - 陳柏睿 | 長榮校友辦公室</title>
+    <!-- 引入全站共用 CSS 與本頁專屬 CSS（注意路徑為 ../ 返回上一層） -->
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="developer.css">
+</head>
+<body>
+
+    <!-- 動態載入共用導覽列 -->
+    <div id="header-placeholder"></div>
+
+    <!-- 開發者自我介紹主區塊 -->
+    <main class="creator-section">
+        <div class="creator-container">
+            
+            <!-- 左側：個人形象照與基本資訊 -->
+            <div class="creator-photo-col">
+                <!-- 注意：圖片位於根目錄的 images 資料夾，故使用 ../images/ -->
+                <img src="../images/ray-profile.jpg" alt="陳柏睿個人照片" class="creator-avatar">
+                <span class="creator-role-badge">網站設計 & 影像紀錄</span>
+                <h1 class="creator-name">陳柏睿</h1>
+                <p class="creator-dept">長榮高級中學 多媒體設計科</p>
+            </div>
+
+            <!-- 右側：詳細介紹、經歷與社群連結 -->
+            <div class="creator-info-col">
+                <div>
+                    <span class="creator-tag">ABOUT THE CREATOR</span>
+                    <h2 class="creator-heading">從學生到開發者</h2>
+                    <p class="creator-bio">
+                        來自長榮中學多媒體設計科。在校友辦公室團隊中，我負責網站的從零規劃、前端介面設計與伺服器部署維護，同時也擔任校內多項大型活動的影像紀錄者。<br><br>
+                        結合多媒體設計的美感訓練與自學網頁開發的實戰經驗，我希望透過數位化的呈現，讓百年長榮的故事與校友之間的情感連結，能以更現代、有溫度的方式傳遞出去。
+                    </p>
+
+                    <!-- 校內代表專案與資歷 -->
+                    <div class="creator-highlights">
+                        <div class="highlight-item">
+                            <div class="highlight-title">💻 數位平台開發</div>
+                            <p class="highlight-desc">建置「長榮校友辦公室」官網<br>「長榮中學貝類館」數位典藏網站<br>一號隊友網站製作</p>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-title">📸 校園影像紀錄</div>
+                            <p class="highlight-desc">擔任校牧室首席攝影師<br>體育組活動紀錄、校友專訪拍攝</p>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-title">🏆 競賽與專業證照</div>
+                            <p class="highlight-desc">2026 亞洲大學生成式AI<br>創意設計競賽高中組冠軍<br>視傳/印前丙級與 TQC 證照</p>
+                        </div>
+                        <div class="highlight-item">
+                            <div class="highlight-title">⚾ 熱愛棒球與街拍</div>
+                            <p class="highlight-desc">用鏡頭捕捉球場熱血瞬間與城市光影<br>前往球場跟著隊友加油</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 社群與個人連結 -->
+                <div>
+                    <div class="creator-socials-title">歡迎合作聯繫：</div>
+                    <div class="creator-social-grid">
+                        <a href="https://www.instagram.com/chenray121/" target="_blank" class="c-social-btn">
+                            <span>📷</span> 個人 Instagram
+                        </a>
+                        <a href="mailto:ray980608@gmail.com" class="c-social-btn">
+                        <span>📧</span> Email 電子郵件
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 動態載入共用頁尾 -->
+    <div id="footer-placeholder"></div>
+
+    <!-- 載入 header.html 與 footer.html 的腳本（若你其他子資料夾有現成的共用 js 檔，可直接引入該檔替換此段） -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // 載入共用 Header
+            fetch('../header.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('header-placeholder').innerHTML = data;
+                });
+
+            // 載入共用 Footer（含動態載入不蒜子計數器）
+            fetch('../footer.html')
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById('footer-placeholder').innerHTML = data;
+                    // 重新動態執行計數器腳本，確保子目錄不會卡在載入中
+                    const bszScript = document.createElement('script');
+                    bszScript.src = "//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
+                    bszScript.async = true;
+                    document.body.appendChild(bszScript);
+                });
+        });
+    </script>
+
+</body>
+</html>

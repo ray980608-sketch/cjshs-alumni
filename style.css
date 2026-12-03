@@ -3356,3 +3356,52 @@ img, video {
         height: 42px; /* 手機版適度縮小避免擠壓漢堡選單 */
     }
 }
+/* 1. 強制卡片改為左右橫向排列，左側文字維持靠左 */
+.clean-card.card-with-btn {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    gap: 24px !important;
+}
+
+.clean-card.card-with-btn .card-info {
+    flex: 1 !important;
+    text-align: left !important;
+}
+
+/* 2. 補回按鈕的外框、圓角與 Hover 變色效果 */
+.profile-side-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 10px 20px !important;
+    background-color: #ffffff !important;
+    color: #143625 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+}
+
+.profile-side-btn:hover {
+    background-color: #143625 !important;
+    color: #ffffff !important;
+    border-color: #143625 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(20, 54, 37, 0.15);
+}
+
+/* 3. 手機版自動排到下方 */
+@media (max-width: 650px) {
+    .clean-card.card-with-btn {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+    .profile-side-btn {
+        margin-top: 12px;
+    }
+}
