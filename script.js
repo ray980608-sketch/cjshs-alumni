@@ -26,7 +26,9 @@ function loadPartial(containerId, fileName, onLoaded) {
     const container = document.getElementById(containerId);
     if (!container) return;
 
-    fetch(new URL(fileName, SITE_ROOT))
+    // no-cache：每次都向伺服器確認有沒有新版（沒變就只回一個很小的回應），
+    // 改了 header.html / footer.html 上傳後，訪客馬上就看得到
+    fetch(new URL(fileName, SITE_ROOT), { cache: 'no-cache' })
         .then(response => {
             if (!response.ok) throw new Error(`${fileName} 載入失敗`);
             return response.text();
