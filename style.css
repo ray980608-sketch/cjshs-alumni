@@ -3405,3 +3405,90 @@ img, video {
         margin-top: 12px;
     }
 }
+/* ==========================================================================
+   背景音樂開關（左下角，低調半透明，滑過才明顯）
+   ========================================================================== */
+.music-toggle {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 900; /* 低於手機版抽屜選單，選單打開時會被蓋住 */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    border-radius: 50%;
+    background-color: rgba(13, 59, 43, 0.78);
+    color: var(--cj-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0.45;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.music-toggle:hover,
+.music-toggle:focus-visible,
+.music-toggle.is-playing {
+    opacity: 0.9;
+}
+
+.music-toggle:hover {
+    transform: scale(1.06);
+}
+
+.music-toggle:focus-visible {
+    outline: 2px solid var(--cj-gold);
+    outline-offset: 3px;
+}
+
+.music-icon {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+/* 播放中：音符換成跳動的三條音量線 */
+.music-bars {
+    display: none;
+    align-items: flex-end;
+    gap: 3px;
+    height: 16px;
+}
+
+.music-bars i {
+    display: block;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
+    background-color: currentColor;
+    transform-origin: bottom;
+    animation: music-bounce 1s ease-in-out infinite;
+}
+
+.music-bars i:nth-child(2) { animation-delay: -0.4s; }
+.music-bars i:nth-child(3) { animation-delay: -0.7s; }
+
+.music-toggle.is-playing .music-icon { display: none; }
+.music-toggle.is-playing .music-bars { display: flex; }
+
+@keyframes music-bounce {
+    0%, 100% { transform: scaleY(0.3); }
+    50%      { transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .music-bars i { animation: none; transform: scaleY(0.7); }
+}
+
+@media (max-width: 768px) {
+    .music-toggle {
+        left: 12px;
+        bottom: 12px;
+        width: 36px;
+        height: 36px;
+    }
+}

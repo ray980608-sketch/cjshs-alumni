@@ -113,6 +113,104 @@ function initStoryFilter() {
 }
 
 // ==========================================================================
+// 5. 背景音樂（左下角小按鈕，預設不播放，由訪客自行開啟）
+// ==========================================================================
+// 換頁時記住「有沒有在播、播到第幾秒」，下一頁從同一秒接著播。
+// 只存在 sessionStorage：關掉分頁後再來，會回到預設的不播放。
+const MUSIC_FILE = 'audio/8 多三忠 陳柏睿 校歌.mp3';
+const MUSIC_KEY = 'cjshs-bg-music';
+
+function readMusicState() {
+    try {
+        return JSON.parse(sessionStorage.getItem(MUSIC_KEY)) || { playing: false, time: 0 };
+    } catch (e) {
+        return { playing: false, time: 0 };
+    }
+}
+
+function saveMusicState(state) {
+    try {
+        sessionStorage.setItem(MUSIC_KEY, JSON.stringify(state));
+    } catch (e) { /* 無痕模式等情況存不了就算了 */ }
+}
+
+function initBackgroundMusic() {
+    const audio = new Audio(new URL(MUSIC_FILE, SITE_ROOT).href);
+    audio.loop = true;
+    audio.preload = 'none';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'music-toggle';
+    btn.innerHTML = `
+        <svg class="music-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 17.5a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.02.16 1.5.42V5l11-2v12.5a2.5 2.5 0 1 1-2.5-2.5c.53 0 1.02.16 1.5.42V7.3l-9 1.64v8.56z"/>
+        </svg>
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    document.body.appendChild(btn);
+
+    const state = readMusicState();
+
+    function render() {
+        const on = !audio.paused;
+        btn.classList.toggle('is-playing', on);
+        btn.setAttribute('aria-pressed', on);
+        btn.setAttribute('aria-label', on ? '暫停校歌' : '播放校歌');
+        btn.title = on ? '暫停校歌' : '播放校歌';
+    }
+
+    function remember() {
+        saveMusicState({ playing: !audio.paused, time: audio.currentTime || 0 });
+    }
+
+    // 瀏覽器擋下自動播放時：等訪客在頁面上任意點一下再接著播
+    function resumeOnFirstInteraction() {
+        const resume = () => {
+            document.removeEventListener('pointerdown', resume, true);
+            document.removeEventListener('keydown', resume, true);
+            if (readMusicState().playing && audio.paused) audio.play().catch(() => {});
+        };
+        document.addEventListener('pointerdown', resume, true);
+        document.addEventListener('keydown', resume, true);
+    }
+
+    btn.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play().catch(() => {});
+        } else {
+            audio.pause();
+            remember();
+        }
+    });
+
+    audio.addEventListener('play', () => { render(); remember(); });
+    audio.addEventListener('pause', render);
+
+    let lastSaved = 0;
+    audio.addEventListener('timeupdate', () => {
+        const now = Date.now();
+        if (now - lastSaved > 1000) { lastSaved = now; remember(); }
+    });
+
+    // 離開頁面前記下最後的播放秒數
+    window.addEventListener('pagehide', () => {
+        if (!audio.paused) remember();
+    });
+
+    // 上一頁的狀態是「播放中」→ 從同一秒接著播
+    if (state.playing) {
+        audio.preload = 'auto';
+        audio.currentTime = state.time || 0;
+        audio.play().catch(() => {
+            saveMusicState({ playing: true, time: state.time || 0 });
+            resumeOnFirstInteraction();
+        });
+    }
+
+    render();
+}
+
+// ==========================================================================
 // 啟動
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -122,6 +220,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu(); // 首頁的導覽列直接寫在 index.html 內
     renderIndexNews();
     initStoryFilter();
+    initBackgroundMusic();
 });
 
 // 從電腦版切換到手機寬度時，補綁定手機選單
