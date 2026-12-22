@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>長榮人產業諮詢 | 台灣長榮中學校友辦公室</title>
+    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="industry.css?v=2">
+</head>
+<body class="sub-page">
+
+    <!-- Header (全站同步) -->
+    <div id="site-header-container"></div>
+
+    <!-- Sub-Hero Zone -->
+    <section class="sub-hero-section">
+        <div class="sub-hero-wrapper">
+            <div class="breadcrumbs">
+                <a href="../index.html">首頁</a> ／ <a href="alumni-services.html">校友服務</a> ／ <span class="active">長榮人產業諮詢</span>
+            </div>
+            <h1 class="sub-page-title">長榮人產業諮詢</h1>
+            <p class="sub-page-subtitle">遇到專業問題，先問問學長姐</p>
+        </div>
+    </section>
+
+    <main class="clean-chapters-container">
+
+        <p class="ind-note">系統測試中：諮詢服務尚未正式開放，流程與收件窗口以校友辦公室公告為準。</p>
+
+        <!-- 第一部分：流程 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>🤝 諮詢怎麼進行</h2>
+            </div>
+            <ol class="ind-steps">
+                <li><strong>寫下你的問題</strong>選擇領域，簡單說明狀況和想知道的事。</li>
+                <li><strong>辦公室協助媒合</strong>由校友辦公室聯繫該領域的長榮人，確認對方方便回覆。</li>
+                <li><strong>和學長姐聯繫</strong>雙方同意後，再交換聯絡方式，約定時間討論。</li>
+            </ol>
+        </section>
+
+        <!-- 第二部分：諮詢單 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>📝 填寫諮詢單</h2>
+            </div>
+
+            <div class="ind-chips" id="field-chips" role="group" aria-label="諮詢領域"></div>
+            <p class="ind-hint" id="field-hint" aria-live="polite">請先選擇一個領域。</p>
+
+            <form class="ind-form" id="consult-form">
+                <label>姓名
+                    <input type="text" name="name" autocomplete="name" required>
+                </label>
+                <label>畢業屆別或科別
+                    <input type="text" name="grade" placeholder="例：高中部第 18 屆">
+                </label>
+                <label class="wide">聯絡方式（電話或 Email）
+                    <input type="text" name="contact" required>
+                </label>
+                <label class="wide">想請教的問題
+                    <textarea name="question" required placeholder="目前的狀況、想解決的問題、希望對方提供什麼協助"></textarea>
+                </label>
+                <div class="ind-actions wide">
+                    <button type="submit" class="ind-btn primary">用 Email 寄出</button>
+                    <button type="button" class="ind-btn" id="copy-btn">複製諮詢單</button>
+                    <p class="ind-status" id="form-status" role="status">按下寄出會開啟你的郵件程式，網站不會儲存你填寫的內容。</p>
+                </div>
+            </form>
+        </section>
+
+        <!-- 第三部分：成為諮詢校友 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>🙋 我願意提供諮詢</h2>
+            </div>
+            <p class="ind-text">如果你有某個領域的專業，願意撥一點時間回答校友和學弟妹的問題，歡迎告訴我們。每次媒合前都會先徵求你的同意，不會直接公開你的聯絡方式。</p>
+            <a href="#" class="cloud-link-btn" id="advisor-link">✉ 登記成為諮詢校友 ➔</a>
+        </section>
+
+        <!-- 第四部分：提醒 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>📌 諮詢前請留意</h2>
+            </div>
+            <p class="ind-text">校友提供的意見屬於經驗分享，不能取代正式的醫療診斷、法律意見或投資建議。若後續有委託或交易，請雙方自行確認內容與費用。</p>
+            <a href="industry-map.html" class="cloud-link-btn">🗺️ 看看長榮人產業地圖 ➔</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="site-footer-container"></div>
+
+    <script src="../script.js?v=2"></script>
+    <script src="industry-data.js?v=2"></script>
+    <script>
+        (function () {
+            const chips = document.getElementById('field-chips');
+            const hint = document.getElementById('field-hint');
+            const form = document.getElementById('consult-form');
+            const status = document.getElementById('form-status');
+            let selected = null;
+
+            function selectField(id) {
+                selected = INDUSTRIES.find(item => item.id === id) || null;
+                chips.querySelectorAll('button').forEach(btn => {
+                    btn.setAttribute('aria-pressed', btn.dataset.id === id);
+                });
+                if (selected) hint.textContent = `可以問：${selected.ask}`;
+            }
+
+            INDUSTRIES.forEach(item => {
+                const btn = makeEl('button', 'ind-chip', `${item.icon} ${item.name}`);
+                btn.type = 'button';
+                btn.dataset.id = item.id;
+                btn.setAttribute('aria-pressed', 'false');
+                btn.addEventListener('click', () => selectField(item.id));
+                chips.appendChild(btn);
+            });
+
+            // 從產業地圖點過來時，自動選好領域
+            const preset = new URLSearchParams(location.search).get('field');
+            if (preset) selectField(preset);
+
+            // 檢查必填，通過才回傳諮詢單文字
+            function buildText() {
+                if (!selected) {
+                    status.textContent = '還沒選擇諮詢領域，請在上方點選一個。';
+                    chips.querySelector('button').focus();
+                    return null;
+                }
+                if (!form.reportValidity()) return null;
+                const d = new FormData(form);
+                return `【長榮人產業諮詢單】\n領域：${selected.name}\n姓名：${d.get('name')}\n屆別／科別：${d.get('grade') || '未填'}\n聯絡方式：${d.get('contact')}\n\n想請教的問題：\n${d.get('question')}`;
+            }
+
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                const text = buildText();
+                if (!text) return;
+                location.href = mailtoLink(`產業諮詢：${selected.name}`, text);
+                status.textContent = `已開啟郵件程式，請在裡面按下傳送。沒有反應的話，請改用「複製諮詢單」，寄到 ${INDUSTRY_CONTACT}。`;
+            });
+
+            document.getElementById('copy-btn').addEventListener('click', async () => {
+                const text = buildText();
+                if (!text) return;
+                try {
+                    await navigator.clipboard.writeText(text);
+                    status.textContent = `已複製諮詢單，請貼到 Email 寄至 ${INDUSTRY_CONTACT}。`;
+                } catch (err) {
+                    status.textContent = '這個瀏覽器不允許自動複製，請改用「用 Email 寄出」。';
+                }
+            });
+
+            document.getElementById('advisor-link').href = mailtoLink('登記成為諮詢校友',
+                '姓名：\n畢業屆別／科別：\n專業領域：\n目前職務：\n可以協助的問題：\n聯絡方式：');
+        })();
+    </script>
+</body>
+</html>

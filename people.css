@@ -1,0 +1,85 @@
+/* ==========================================================================
+   長中人物誌 people.html 專用樣式（文章排版沿用 books.css）
+   ========================================================================== */
+.ppl { padding-top: 0; }
+
+/* ---------- 開場 ---------- */
+.ppl-opening {
+    position: relative;
+    margin-inline: calc(50% - 50vw);
+    padding: 170px 32px 64px;
+    color: #f3efe6;
+    background: #1b1b1b;
+    overflow: hidden;
+}
+
+.ppl-opening img {
+    position: absolute;
+    top: 100px; /* 讓出導覽列，避免遮到人物 */
+    right: 0;
+    width: 68%;
+    height: calc(100% - 100px);
+    object-fit: cover;
+    object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
+    mask-image: linear-gradient(90deg, transparent, #000 38%);
+}
+
+.ppl-opening-inner { position: relative; width: 100%; max-width: 1056px; margin: 0 auto; }
+.ppl-opening h1 { font-size: clamp(60px, 9vw, 124px); font-weight: 900; line-height: 1.12; }
+.ppl-opening h1 span { display: block; }
+.ppl-lead { max-width: 17em; margin-top: 26px; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.9; }
+.ppl-opening .mag-credit { margin-top: 56px; font-size: 13px; line-height: 1.7; color: #cfcabf; }
+
+/* ---------- 本期人物 ---------- */
+.ppl-index { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; margin-top: 48px; list-style: none; }
+.ppl-index a { display: block; min-height: 60px; padding: 14px 0; color: #5c5a55; font-size: 15px; line-height: 1.6; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.ppl-index strong { display: block; font-family: var(--serif); font-size: 23px; color: var(--cj-green); }
+.ppl-index a:hover strong { color: var(--brick); }
+
+/* ---------- 主文 ---------- */
+.ppl-name { font-family: var(--serif); font-size: clamp(48px, 7vw, 88px); font-weight: 900; line-height: 1.15; color: var(--brick); }
+.ppl-role { margin-top: 6px; font-size: 15px; color: #5c5a55; }
+.ppl-scene { margin: 56px 0 0; }
+.ppl-scene img { aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 62%; }
+.ppl .mag-fact + .mag-fact { margin-top: 32px; }
+.ppl-side { grid-column: 2; margin-top: 14px; }
+.ppl-side .mag-fact { margin-top: 32px; }
+
+/* ---------- 短篇 ---------- */
+.ppl-more { margin-top: 110px; padding-top: 22px; border-top: 3px solid var(--cj-green); }
+.ppl-more > h2 { font-size: clamp(32px, 4.6vw, 52px); font-weight: 900; line-height: 1.35; color: var(--cj-green); }
+.ppl-short { display: grid; grid-template-columns: 200px minmax(0, 1fr) 170px; gap: 40px; padding: 36px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.ppl-when { font-family: var(--serif); font-size: 38px; font-weight: 900; line-height: 1.25; color: var(--brick); }
+.ppl-when small { display: block; margin-top: 4px; font-family: var(--main-font, inherit); font-size: 14px; font-weight: 400; line-height: 1.6; color: #5c5a55; }
+.ppl-short h3 { font-size: 28px; font-weight: 700; line-height: 1.4; color: var(--cj-green); }
+.ppl-short h3 + p { margin-bottom: 10px; font-size: 15px; color: #5c5a55; }
+.ppl-short div p + p { margin-top: .8em; }
+.ppl-short:not(:has(img)) > div { grid-column: 2 / -1; max-width: 660px; }
+
+.ppl-call { margin-top: 90px; padding: 44px 48px; color: #f3efe6; background: var(--cj-green); }
+.ppl-call h2 { font-size: 30px; line-height: 1.5; }
+.ppl-call p { max-width: 40em; margin-top: 10px; }
+.ppl-call a { color: #ecc987; }
+
+@media (max-width: 900px) {
+    .ppl { padding-top: 0; }
+    .ppl-opening { display: flex; flex-direction: column; padding: 110px 20px 36px; }
+    .ppl-opening img { position: static; order: 2; width: calc(100% + 40px); min-width: calc(100% + 40px); max-width: none; height: auto; margin: 24px -20px 0; -webkit-mask-image: none; mask-image: none; }
+    .ppl-opening .mag-credit { margin-top: 24px; }
+    .ppl-side { grid-column: 1; margin-top: 32px; }
+    .ppl-side figure { max-width: 480px; }
+    .ppl-scene img { aspect-ratio: 3 / 2; }
+    .ppl-more { margin-top: 76px; }
+    .ppl-short { grid-template-columns: minmax(0, 1fr) 110px; gap: 14px 20px; }
+    .ppl-when, .ppl-short > div { grid-column: 1 / -1; }
+    .ppl-short:has(img) .ppl-when { grid-column: 1; }
+    .ppl-short img { grid-column: 2; grid-row: 1; }
+    .ppl-short:not(:has(img)) > div { grid-column: 1 / -1; }
+    .ppl-call { margin-inline: -20px; padding: 40px 20px; }
+}
+
+@media (max-width: 600px) {
+    .ppl-index { grid-template-columns: 1fr; }
+    .ppl-lead { font-size: 18px; }
+}

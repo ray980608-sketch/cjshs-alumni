@@ -1,0 +1,244 @@
+/* ==========================================================================
+   母校長榮（線上雜誌）books.html 專用樣式
+   ========================================================================== */
+html { scroll-behavior: smooth; }
+
+.mag {
+    --brick: #9c4a34;
+    --rule: rgba(13, 59, 43, 0.2);
+    --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 140px 32px 90px; /* 上方留給固定位置的導覽列 */
+    font-size: 17px;
+    line-height: 1.95;
+}
+
+.mag h1, .mag h2, .mag h3 { font-family: var(--serif); text-wrap: balance; }
+.mag img { display: block; width: 100%; height: auto; }
+.mag a { color: var(--brick); text-underline-offset: 4px; }
+.mag a:focus-visible, .mag summary:focus-visible { outline: 3px solid var(--cj-gold); outline-offset: 3px; }
+.mag [id] { scroll-margin-top: 30px; }
+.mag figcaption { margin-top: 10px; font-size: 14px; line-height: 1.7; color: #5c5a55; }
+
+/* ---------- 封面、目錄 ---------- */
+.mag-opening {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: stretch;
+}
+
+.mag-cover {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    color: #fff;
+    background: var(--cj-green);
+    box-shadow: 0 18px 40px rgba(26, 26, 26, 0.22);
+}
+
+.mag-cover img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 50% 50%; }
+
+.mag-cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(rgba(9, 40, 60, 0.6), transparent 30%, transparent 48%, rgba(8, 34, 25, 0.94) 82%);
+}
+
+.mag-masthead, .mag-coverlines { position: absolute; z-index: 1; left: 7%; right: 7%; }
+.mag-masthead { top: 4%; }
+
+.mag-masthead h1 {
+    display: flex;
+    justify-content: space-between;
+    font-size: clamp(60px, 7.8vw, 104px);
+    white-space: nowrap;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.mag-masthead p { display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid rgba(255, 255, 255, 0.7); padding-top: 6px; }
+.mag-masthead, .mag-coverlines { text-shadow: 0 1px 8px rgba(8, 34, 25, 0.55); }
+.mag-coverlines { bottom: 5%; font-size: 15px; line-height: 1.8; }
+.mag-coverline-main { margin-bottom: 14px; font-family: var(--serif); font-size: clamp(28px, 3.4vw, 40px); font-weight: 700; line-height: 1.4; }
+
+.mag-contents { display: flex; flex-direction: column; }
+.mag-contents h2 { padding-bottom: 12px; font-size: 26px; color: var(--cj-green); border-bottom: 3px solid var(--cj-green); }
+.mag-contents ol { flex: 1; display: flex; flex-direction: column; list-style: none; }
+.mag-contents li { flex: 1; display: flex; border-bottom: 1px solid var(--rule); }
+
+.mag-contents a {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 82px 1fr;
+    align-items: center;
+    padding: 12px 0;
+    color: #5c5a55;
+    font-size: 15px;
+    line-height: 1.6;
+    text-decoration: none;
+}
+
+.mag-contents b { font-family: var(--serif); font-size: 25px; color: var(--brick); }
+.mag-contents strong { display: block; font-family: var(--serif); font-size: 20px; color: var(--text-dark); }
+.mag-contents a:hover strong { color: var(--brick); }
+
+.mag-editor {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 660px);
+    gap: 40px;
+    margin: 80px 0 0;
+    padding: 36px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+}
+
+.mag-editor h2 { font-size: 22px; color: var(--cj-green); }
+.mag-editor p + p { margin-top: 1em; }
+
+/* ---------- 文章 ---------- */
+.mag-story {
+    display: grid;
+    grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+    column-gap: 72px;
+    margin-top: 110px;
+    align-items: start;
+}
+
+.mag-story-continued { margin-top: 0; }
+.mag-story-head, .mag-wide { grid-column: 1 / -1; }
+.mag-story-head { margin-bottom: 28px; padding-top: 22px; border-top: 3px solid var(--cj-green); }
+.mag-year { font-family: var(--serif); font-size: clamp(64px, 10vw, 128px); font-weight: 900; line-height: 1; color: var(--brick); }
+.mag-story-head h2, .mag-feature-head h2 { margin-top: 10px; font-size: clamp(32px, 4.6vw, 52px); font-weight: 900; line-height: 1.35; color: var(--cj-green); }
+.mag-deck { max-width: 38em; margin-top: 14px; font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.85; }
+
+.mag-body { grid-column: 1; }
+.mag-body h3 { margin: 38px 0 10px; font-size: 22px; font-weight: 700; line-height: 1.6; color: var(--cj-green); }
+.mag-body h3:first-child { margin-top: 10px; }
+.mag-body p + p { margin-top: 1em; }
+
+.mag-dropcap h3:first-child + p::first-letter {
+    float: left;
+    margin: 8px 12px 0 0;
+    font-family: var(--serif);
+    font-size: 66px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--brick);
+}
+
+.mag blockquote { margin: 28px 0; }
+.mag blockquote p { font-family: var(--serif); font-size: clamp(23px, 2.9vw, 30px); font-weight: 700; line-height: 1.7; color: var(--brick); text-indent: -0.5em; padding-left: 0.5em; }
+.mag blockquote cite { display: block; margin-top: 8px; font-size: 14px; font-style: normal; color: #5c5a55; }
+
+.mag-fact, .mag-portrait, .mag-side-photo { grid-column: 2; margin-top: 14px; }
+@media (min-width: 901px) {
+    #band > .mag-portrait, #band > .mag-body { grid-row: 2; }
+}
+
+.mag-fact { padding-top: 16px; border-top: 1px solid var(--rule); font-size: 15px; line-height: 1.8; }
+.mag-fact-num { font-family: var(--serif); font-size: 68px; font-weight: 900; line-height: 1.25; color: var(--cj-green); white-space: nowrap; }
+.mag-fact-num small { margin: 0 6px; font-size: 26px; }
+
+.mag-wide { margin-bottom: 26px; }
+
+.mag-photo-spread {
+    display: grid;
+    grid-template-columns: minmax(0, 800px) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
+    margin: 64px 0 40px;
+}
+
+.mag-photo-spread figcaption { margin: 0; font-size: 15px; line-height: 1.85; }
+.mag-photo-spread strong { display: block; margin-bottom: 6px; font-family: var(--serif); font-size: 21px; color: var(--cj-green); }
+.mag-photo-spread .mag-credit { margin-top: 10px; font-size: 13px; }
+
+/* 戰爭年代：深色滿版 */
+.mag-dark { display: block; margin-inline: calc(50% - 50vw); padding: 70px 32px 80px; color: #ece7dc; background: #16241e; }
+.mag-dark-inner { max-width: 1056px; margin: 0 auto; }
+.mag-dark .mag-story-head { padding-top: 0; border: 0; }
+.mag-dark .mag-year, .mag-dark a { color: #dcb56c; }
+.mag-dark h2, .mag-dark h3 { color: #fff; }
+.mag-dark .mag-body { max-width: 660px; }
+
+/* ---------- 封面人物 ---------- */
+.mag-feature { margin-top: 110px; }
+.mag-feature .mag-story { margin-top: 44px; }
+.mag-feature .mag-story-continued { margin-top: 0; }
+
+.mag-feature-head {
+    display: grid;
+    grid-template-columns: minmax(0, 500px) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    padding-top: 28px;
+    border-top: 3px solid var(--cj-green);
+}
+
+.mag-kicker { font-weight: 700; color: var(--brick); }
+.mag-byline { margin-top: 16px; font-size: 14px; line-height: 1.7; color: #5c5a55; }
+
+/* ---------- 長榮大學歷程 ---------- */
+.mag-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin: 56px 0 24px;
+    list-style: none;
+    border-top: 3px solid var(--cj-green);
+}
+
+.mag-steps li { position: relative; padding: 18px 16px 0 0; font-size: 15px; line-height: 1.7; }
+.mag-steps li::before { content: ''; position: absolute; top: -9px; left: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--brick); border: 3px solid var(--bg-antique); }
+.mag-steps b { display: block; font-family: var(--serif); font-size: 26px; color: var(--brick); }
+
+/* ---------- 資料頁 ---------- */
+.mag-data { margin-top: 110px; padding: 48px; background: #fff; }
+.mag-data > h2 { font-size: 38px; font-weight: 900; color: var(--cj-green); }
+.mag-data-block { margin-top: 36px; }
+.mag-data-block h3 { margin-bottom: 10px; padding-bottom: 8px; font-size: 21px; color: var(--cj-green); border-bottom: 2px solid var(--cj-green); }
+.mag-timeline { columns: 2; column-gap: 56px; }
+.mag-timeline div, .mag-names div { display: grid; grid-template-columns: 64px 1fr; padding: 8px 0; font-size: 15px; line-height: 1.7; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.mag-data dt { font-family: var(--serif); font-weight: 700; color: var(--brick); }
+.mag-data-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+.mag-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+.mag-table th, .mag-table td { padding: 8px 8px 8px 0; text-align: left; border-bottom: 1px solid var(--rule); }
+.mag-table th { font-size: 14px; color: #5c5a55; }
+.mag-table sup { font-size: 11px; color: var(--brick); }
+.mag-small { margin-top: 10px; font-size: 13px; color: #5c5a55; }
+
+.mag-sources { margin-top: 48px; font-size: 15px; }
+.mag-sources details { border-bottom: 1px solid var(--rule); }
+.mag-sources summary { padding: 14px 0; font-weight: 700; color: var(--cj-green); cursor: pointer; }
+.mag-sources ul { margin: 0 0 20px; padding-left: 1.3em; }
+
+/* ---------- 平板、手機 ---------- */
+@media (max-width: 900px) {
+    .mag { padding: 120px 20px 70px; }
+    .mag-opening, .mag-editor, .mag-story, .mag-feature-head, .mag-photo-spread, .mag-data-cols { grid-template-columns: minmax(0, 1fr); }
+    .mag-opening { gap: 40px; }
+    .mag-masthead h1 { font-size: clamp(60px, 19vw, 130px); }
+    .mag-editor { gap: 12px; margin-top: 56px; }
+    .mag-story, .mag-feature, .mag-data { margin-top: 76px; }
+    .mag-fact, .mag-portrait, .mag-side-photo { grid-column: 1; margin-top: 28px; }
+    .mag-portrait { max-width: 420px; margin: 0 0 20px; }
+    .mag-photo-spread { gap: 16px; margin-top: 48px; }
+    .mag-feature-head { gap: 24px; }
+    .mag-dark { padding: 56px 20px 60px; }
+    .mag-data { margin-inline: -20px; padding: 40px 20px; }
+    .mag-steps { grid-template-columns: 1fr; border-top: 0; border-left: 3px solid var(--cj-green); margin-left: 7px; }
+    .mag-steps li { padding: 0 0 18px 24px; }
+    .mag-steps li::before { top: 10px; left: -9px; }
+    .mag-contents a { min-height: 68px; }
+}
+
+@media (max-width: 600px) {
+    .mag-timeline { columns: 1; }
+    .mag-deck { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}

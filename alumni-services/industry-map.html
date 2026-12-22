@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>長榮人產業地圖 | 台灣長榮中學校友辦公室</title>
+    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="industry.css?v=2">
+</head>
+<body class="sub-page">
+
+    <!-- Header (全站同步) -->
+    <div id="site-header-container"></div>
+
+    <!-- Sub-Hero Zone -->
+    <section class="sub-hero-section">
+        <div class="sub-hero-wrapper">
+            <div class="breadcrumbs">
+                <a href="../index.html">首頁</a> ／ <a href="alumni-services.html">校友服務</a> ／ <span class="active">長榮人產業地圖</span>
+            </div>
+            <h1 class="sub-page-title">長榮人產業地圖</h1>
+            <p class="sub-page-subtitle">找找看，你附近有哪些長榮人開的店</p>
+        </div>
+    </section>
+
+    <main class="clean-chapters-container">
+
+        <p class="ind-note" id="sample-note" hidden>系統測試中：標示「範例」的店家是示範資料，並非真實校友企業。</p>
+
+        <!-- 第一部分：地圖與名單 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>🗺️ 依地區和產業尋找</h2>
+            </div>
+
+            <div class="ind-chips" id="industry-chips" role="group" aria-label="產業"></div>
+            <p class="ind-hint">點地圖上的縣市，只看當地的店家；再點一次取消。數字是店家數。</p>
+
+            <div class="ind-map-layout">
+                <div class="ind-map">
+                    <label class="ind-region">地區
+                        <select id="region-select"></select>
+                    </label>
+                    <!-- 地圖給滑鼠和觸控使用；鍵盤和螢幕報讀器用上面的下拉選單 -->
+                    <svg id="map" viewBox="12 4 446 600" aria-hidden="true"></svg>
+                    <button type="button" class="ind-overseas" id="overseas-btn">海外 <b></b></button>
+                    <p class="ind-credit">縣市界線：內政部政府開放資料</p>
+                </div>
+                <div>
+                    <div class="ind-result-bar">
+                        <p id="result-title" role="status"></p>
+                        <button type="button" class="ind-clear" id="clear-btn" hidden>清除篩選</button>
+                    </div>
+                    <ul class="ind-list" id="result-list"></ul>
+                    <div class="ind-empty" id="result-empty" hidden>
+                        <p class="ind-text">這裡還沒有登錄的長榮人店家。如果你就是，歡迎成為第一個。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二部分：登錄 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>📍 把我的店放上地圖</h2>
+            </div>
+            <p class="ind-text">長榮中學校友經營或任職的店家、公司、工作室都可以登錄。寄出資料後，由校友辦公室確認身分與內容，再放上地圖。只會公開你同意刊登的資訊，之後想修改或下架，來信告知即可。</p>
+            <a href="#" class="cloud-link-btn" id="register-link">✉ 登錄店家資料 ➔</a>
+        </section>
+
+        <!-- 第三部分：諮詢 -->
+        <section class="clean-group">
+            <div class="clean-group-header">
+                <h2>💬 想先問問專業意見</h2>
+            </div>
+            <p class="ind-text">還不確定要找哪一家，可以先填諮詢單，由校友辦公室協助聯繫相關領域的學長姐。</p>
+            <a href="industry-consulting.html" class="cloud-link-btn" id="consult-link">📑 前往產業諮詢 ➔</a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <div id="site-footer-container"></div>
+
+    <script src="../script.js?v=2"></script>
+    <script src="taiwan-map.js?v=2"></script>
+    <script src="industry-data.js?v=2"></script>
+    <script>
+        (function () {
+            const chips = document.getElementById('industry-chips');
+            const map = document.getElementById('map');
+            const regionSelect = document.getElementById('region-select');
+            const overseasBtn = document.getElementById('overseas-btn');
+            const list = document.getElementById('result-list');
+            const empty = document.getElementById('result-empty');
+            const title = document.getElementById('result-title');
+            const clearBtn = document.getElementById('clear-btn');
+            const consultLink = document.getElementById('consult-link');
+            const industryOf = id => INDUSTRIES.find(item => item.id === id);
+            let region = '';
+            let industry = '';
+
+            // 產業按鈕
+            [{ id: '', icon: '', name: '全部產業' }, ...INDUSTRIES].forEach(item => {
+                const btn = makeEl('button', 'ind-chip', `${item.icon} ${item.name}`.trim());
+                btn.type = 'button';
+                btn.dataset.id = item.id;
+                btn.addEventListener('click', () => { industry = item.id; render(); });
+                chips.appendChild(btn);
+            });
+
+            function svgEl(tag, attrs, text) {
+                const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+                Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+                if (text) el.textContent = text;
+                return el;
+            }
+
+            function toggleRegion(name) {
+                region = region === name ? '' : name;
+                render();
+            }
+
+            // 先畫所有縣市的形狀，再畫標籤，文字才不會被隔壁縣市蓋住
+            const shapes = {};
+            const labels = {};
+            TAIWAN_MAP.forEach(area => {
+                const g = svgEl('g', { class: 'ind-area' + (area.frame ? ' islands' : '') });
+                if (area.frame) {
+                    const [x, y, width, height] = area.frame;
+                    g.appendChild(svgEl('rect', { x, y, width, height, rx: 4, class: 'ind-frame' }));
+                }
+                g.appendChild(svgEl('path', { d: area.d }));
+                g.addEventListener('click', () => toggleRegion(area.name));
+                shapes[area.name] = map.appendChild(g);
+            });
+            TAIWAN_MAP.forEach(area => {
+                const [x, y] = area.label;
+                const g = svgEl('g', { class: 'ind-label' + (area.leader || area.frame ? ' outside' : '') });
+                if (area.leader) {
+                    const [x1, y1, x2, y2] = area.leader;
+                    g.appendChild(svgEl('line', { x1, y1, x2, y2 }));
+                }
+                const text = svgEl('text', { x, y, 'text-anchor': area.anchor || 'middle' });
+                text.append(svgEl('tspan', {}, area.name), svgEl('tspan', area.leader || area.frame ? { dx: 5, class: 'num' } : { x, dy: '1.15em', class: 'num' }));
+                g.appendChild(text);
+                g.addEventListener('click', () => toggleRegion(area.name));
+                labels[area.name] = map.appendChild(g);
+            });
+            ['', ...TAIWAN_MAP.map(area => area.name), '海外'].forEach(name => regionSelect.add(new Option(name, name)));
+            regionSelect.addEventListener('change', () => { region = regionSelect.value; render(); });
+            overseasBtn.addEventListener('click', () => toggleRegion('海外'));
+
+            function businessItem(biz) {
+                const li = makeEl('li');
+                const h3 = makeEl('h3', '', biz.name);
+                if (biz.sample) h3.appendChild(makeEl('span', 'ind-sample', '範例'));
+                li.append(
+                    h3,
+                    makeEl('p', 'ind-meta', `${biz.region}・${industryOf(biz.industry).name}・${biz.owner}（${biz.grade}）`),
+                    makeEl('p', 'ind-text', biz.desc)
+                );
+                if (biz.offer) li.appendChild(makeEl('p', 'ind-offer', `校友回饋：${biz.offer}`));
+                if (/^https?:\/\//.test(biz.url)) {
+                    const a = makeEl('a', 'cloud-link-btn', '🔗 前往網站 ➔');
+                    a.href = biz.url;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    li.appendChild(a);
+                }
+                return li;
+            }
+
+            function render() {
+                const inIndustry = ALUMNI_BUSINESSES.filter(b => !industry || b.industry === industry);
+                const shown = inIndustry.filter(b => !region || b.region === region);
+
+                chips.querySelectorAll('button').forEach(btn => {
+                    btn.setAttribute('aria-pressed', btn.dataset.id === industry);
+                });
+                const countIn = name => inIndustry.filter(b => b.region === name).length;
+                TAIWAN_MAP.forEach(({ name }) => {
+                    const count = countIn(name);
+                    [shapes[name], labels[name]].forEach(el => {
+                        el.classList.toggle('has-1', count === 1);
+                        el.classList.toggle('has-2', count > 1);
+                        el.classList.toggle('selected', name === region);
+                    });
+                    labels[name].querySelector('.num').textContent = count || '';
+                });
+                overseasBtn.setAttribute('aria-pressed', region === '海外');
+                overseasBtn.querySelector('b').textContent = countIn('海外') || '';
+                [...regionSelect.options].forEach(opt => {
+                    opt.textContent = opt.value ? `${opt.value}（${countIn(opt.value)}）` : `所有地區（${inIndustry.length}）`;
+                });
+                regionSelect.value = region;
+
+                title.textContent = `${region || '所有地區'}・${industry ? industryOf(industry).name : '全部產業'}：${shown.length} 家`;
+                clearBtn.hidden = !region && !industry;
+                empty.hidden = shown.length > 0;
+                list.replaceChildren(...shown.map(businessItem));
+                consultLink.href = 'industry-consulting.html' + (industry ? `?field=${industry}` : '');
+            }
+
+            clearBtn.addEventListener('click', () => { region = ''; industry = ''; render(); });
+
+            document.getElementById('sample-note').hidden = !ALUMNI_BUSINESSES.some(b => b.sample);
+            document.getElementById('register-link').href = mailtoLink('登錄長榮人產業地圖',
+                '店家／公司名稱：\n負責人或校友姓名：\n畢業屆別／科別：\n所在縣市：\n產業類別：\n簡介：\n校友回饋（可不填）：\n網站或粉專：\n聯絡方式（僅供辦公室聯繫）：\n\n我同意將以上店家資料（不含聯絡方式）刊登於長榮人產業地圖：是／否');
+            render();
+        })();
+    </script>
+</body>
+</html>
