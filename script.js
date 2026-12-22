@@ -119,7 +119,7 @@ function initStoryFilter() {
 // ==========================================================================
 // 換頁時記住「有沒有在播、播到第幾秒」，下一頁從同一秒接著播。
 // 只存在 sessionStorage：關掉分頁後再來，會回到預設的不播放。
-const MUSIC_FILE = 'audio/8 多三忠 陳柏睿 校歌.mp3';
+const MUSIC_FILE = 'audio/重補修_校歌.m4a';
 const MUSIC_KEY = 'cjshs-bg-music';
 
 function readMusicState() {

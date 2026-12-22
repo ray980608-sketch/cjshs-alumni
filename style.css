@@ -2995,6 +2995,16 @@ img, video {
     margin-bottom: 1.5rem;
 }
 
+/* 內文副標 */
+.article-subtitle {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--cj-green);
+    margin: 2.5rem 0 1rem;
+    padding-left: 0.8rem;
+    border-left: 4px solid var(--cj-gold);
+}
+
 /* 活動海報專用展示區 */
 .poster-box {
     margin-top: 3rem;
