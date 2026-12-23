@@ -110,6 +110,8 @@ html, body { overflow-x: clip !important; overflow-y: visible !important; }
 .shop-order .shop-small { margin-top: -10px; }
 .shop-order label { display: grid; gap: 5px; font-size: 14.5px; font-weight: 700; }
 .shop-order :is(input, select, textarea) { width: 100%; min-height: 46px; padding: 10px 12px; font: inherit; font-size: 16px; font-weight: 400; color: inherit; background: #fff; border: 1px solid rgba(13, 59, 43, .3); border-radius: 4px; }
+.shop-order .shop-trap { display: none; } /* 給垃圾訊息機器人的陷阱欄位 */
+.shop-primary:disabled { opacity: .6; cursor: default; }
 .shop-order textarea { line-height: 1.6; resize: vertical; }
 .shop-cart > footer { display: grid; gap: 8px; padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(13, 59, 43, .14); }
 .shop-total { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 16px; }

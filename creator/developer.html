@@ -5,13 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>網站開發與製作人 - 陳柏睿 | 長榮校友辦公室</title>
     <!-- 引入全站共用 CSS 與本頁專屬 CSS（注意路徑為 ../ 返回上一層） -->
-    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="../style.css?v=4">
     <link rel="stylesheet" href="developer.css">
 </head>
-<body>
+<body class="sub-page">
 
     <!-- 動態載入共用導覽列 -->
-    <div id="header-placeholder"></div>
+    <div id="site-header-container"></div>
 
     <!-- 開發者自我介紹主區塊 -->
     <main class="creator-section">
@@ -75,31 +75,10 @@
     </main>
 
     <!-- 動態載入共用頁尾 -->
-    <div id="footer-placeholder"></div>
+    <div id="site-footer-container"></div>
 
-    <!-- 載入 header.html 與 footer.html 的腳本（若你其他子資料夾有現成的共用 js 檔，可直接引入該檔替換此段） -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            // 載入共用 Header
-            fetch('../header.html')
-                .then(response => response.text())
-                .then(data => {
-                    document.getElementById('header-placeholder').innerHTML = data;
-                });
-
-            // 載入共用 Footer（含動態載入不蒜子計數器）
-            fetch('../footer.html')
-                .then(response => response.text())
-                .then(data => {
-                    document.getElementById('footer-placeholder').innerHTML = data;
-                    // 重新動態執行計數器腳本，確保子目錄不會卡在載入中
-                    const bszScript = document.createElement('script');
-                    bszScript.src = "//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js";
-                    bszScript.async = true;
-                    document.body.appendChild(bszScript);
-                });
-        });
-    </script>
+    <!-- 全站共用腳本：載入導覽列與頁尾、手機選單、背景音樂 -->
+    <script src="../script.js?v=3"></script>
 
 </body>
 </html>

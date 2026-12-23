@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&display=swap">
     <link rel="stylesheet" href="../style.css?v=4">
-    <link rel="stylesheet" href="shop.css?v=2">
+    <link rel="stylesheet" href="shop.css?v=3">
 </head>
 <body class="sub-page">
 
@@ -72,7 +72,7 @@
         </header>
 
         <div class="shop-cart-empty" id="cart-empty">
-            <p>購物車還是空的。</p>
+            <p id="cart-empty-text" role="status">購物車還是空的。</p>
             <button type="button" class="shop-primary" data-close>去看看商品</button>
         </div>
 
@@ -83,18 +83,22 @@
             <form id="order" class="shop-order">
                 <h3>訂購登記</h3>
                 <p class="shop-small">送出後還不需要付款。校友辦公室會與您聯絡，確認價格、付款與取貨方式。</p>
-                <label>姓名<input name="name" autocomplete="name" required></label>
-                <label>聯絡電話<input name="tel" type="tel" autocomplete="tel" required></label>
+                <label>姓名<input name="name" autocomplete="name" maxlength="50" required></label>
+                <label>聯絡電話<input name="tel" type="tel" autocomplete="tel" maxlength="30" required></label>
                 <label>希望的取貨方式
                     <select name="pickup"><option>到校領取</option><option>郵寄</option></select>
                 </label>
-                <label>備註（可不填）<textarea name="note" rows="2"></textarea></label>
+                <label>付款方式
+                    <select name="pay"><option>到校付現</option><option>LINE Pay</option></select>
+                </label>
+                <label>備註（可不填）<textarea name="note" rows="2" maxlength="500"></textarea></label>
+                <input class="shop-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
             </form>
         </div>
 
         <footer id="cart-foot">
             <p class="shop-total"><span id="cart-qty"></span><strong id="cart-sum"></strong></p>
-            <button type="submit" form="order" class="shop-primary">用 Email 寄出登記</button>
+            <button type="submit" form="order" class="shop-primary" id="order-send">用 Email 寄出登記</button>
             <button type="button" class="shop-secondary" id="order-copy">複製登記內容</button>
             <p class="shop-small" id="order-status" role="status">按下寄出會開啟您的郵件程式，網站不會儲存您填寫的資料。</p>
         </footer>
@@ -105,8 +109,8 @@
     <!-- Footer -->
     <div id="site-footer-container"></div>
 
-    <script src="shop-data.js?v=1"></script>
-    <script src="shop.js?v=1"></script>
+    <script src="shop-data.js?v=3"></script>
+    <script src="shop.js?v=3"></script>
     <script src="../script.js?v=3"></script>
 </body>
 </html>

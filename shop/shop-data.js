@@ -3,7 +3,12 @@
 // ==========================================================================
 
 // 收件窗口：訂購登記會寄到這個信箱
-const SHOP_CONTACT = 'cj1966@cjshs.tn.edu.tw';
+const SHOP_CONTACT = '31b011@st.cjshs.tn.edu.tw';
+
+// 寄信程式的網址（Google Apps Script，程式在 google-forms/shop-order.gs）。
+// 有填：訪客按下送出就直接寄信。留空：改為開啟訪客自己的郵件程式
+// 直接寄信時，收件人以 shop-order.gs 裡的 ORDER_TO 為準，換信箱時兩邊都要改
+const SHOP_ORDER_URL = 'https://script.google.com/macros/s/AKfycbzgid5QFXz8wxGtvk657SM_KVmPgguAoJZllK8pfDKuWP4uU3IG1fCRYxTbbqRAS82X/exec';
 
 const SHOP_CATEGORIES = [
     { id: 'stationery', name: '文具' },

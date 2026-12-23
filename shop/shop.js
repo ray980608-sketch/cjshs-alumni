@@ -174,7 +174,10 @@
         $('cart-sum').textContent = sumText(items);
     }
 
-    $('cart-open').addEventListener('click', () => $('cart').showModal());
+    $('cart-open').addEventListener('click', () => {
+        $('cart-empty-text').textContent = '購物車還是空的。';
+        $('cart').showModal();
+    });
     $('cart-clear').addEventListener('click', () => {
         if (!confirm('要清空購物車嗎？')) return;
         Object.keys(cart).forEach(id => delete cart[id]);
@@ -201,15 +204,73 @@
             `姓名：${d.get('name')}`,
             `聯絡電話：${d.get('tel')}`,
             `取貨方式：${d.get('pickup')}`,
+            `付款方式：${d.get('pay')}`,
             `備註：${d.get('note') || '無'}`
         ].join('\n');
     }
 
-    $('order').addEventListener('submit', e => {
-        e.preventDefault();
+    if (SHOP_ORDER_URL) {
+        $('order-send').textContent = '送出登記';
+        $('order-status').textContent = '送出後會直接寄給商場窗口，資料只用來聯絡這次登記。';
+    }
+
+    function openMail() {
         const body = encodeURIComponent(orderText().replace(/\n/g, '\r\n'));
         location.href = `mailto:${SHOP_CONTACT}?subject=${encodeURIComponent('校友商場訂購登記')}&body=${body}`;
         $('order-status').textContent = `已開啟郵件程式，請在裡面按下傳送。沒有反應的話，請改用「複製登記內容」，寄到 ${SHOP_CONTACT}。`;
+    }
+
+    let orderId = ''; // 同一筆登記重送時沿用，寄信程式才不會寄兩封
+    let sending = false;
+
+    async function sendOrder() {
+        if (sending) return;
+        sending = true;
+        const items = lines();
+        const snapshot = JSON.stringify(cart);
+        const d = Object.fromEntries(new FormData($('order')));
+        const content = JSON.stringify({ ...d, items: items.map(p => ({ name: p.name, qty: p.qty })), total: sumText(items) });
+        if (sendOrder.last !== content) {
+            sendOrder.last = content;
+            orderId = Date.now().toString(36) + Math.random().toString(36).slice(2);
+        }
+        $('order-send').disabled = true;
+        $('order-send').textContent = '送出中…';
+        $('order-status').textContent = '正在送出，請稍候。';
+        try {
+            // 用純文字格式送，Google 才會接受跨網站的請求
+            const res = await fetch(SHOP_ORDER_URL, {
+                method: 'POST',
+                body: JSON.stringify({ ...JSON.parse(content), id: orderId }),
+                signal: AbortSignal.timeout(30000)
+            });
+            if (!(await res.json()).ok) throw new Error('寄信程式回報失敗');
+            sendOrder.last = '';
+            $('order').reset();
+            $('order-status').textContent = '送出後會直接寄給商場窗口，資料只用來聯絡這次登記。';
+            // 送出途中又改了購物車（例如在另一個分頁），就保留新的內容
+            if (JSON.stringify(cart) === snapshot) {
+                Object.keys(cart).forEach(id => delete cart[id]);
+                setQty('', 0);
+                $('cart-empty-text').textContent = '登記已送出，謝謝您！我們會與您聯絡，確認價格與取貨方式。';
+                $('cart-title').focus();
+            } else {
+                $('order-status').textContent = '登記已送出。購物車在送出途中有變動，請確認目前的內容。';
+            }
+        } catch (e) {
+            console.warn(e);
+            $('order-status').textContent = `沒有送出成功，請再按一次。還是不行的話，請按「複製登記內容」，寄到 ${SHOP_CONTACT}。`;
+        } finally {
+            sending = false;
+            $('order-send').disabled = false;
+            $('order-send').textContent = '送出登記';
+        }
+    }
+
+    $('order').addEventListener('submit', e => {
+        e.preventDefault();
+        if (SHOP_ORDER_URL) sendOrder();
+        else openMail();
     });
 
     $('order-copy').addEventListener('click', async () => {
@@ -218,7 +279,7 @@
             await navigator.clipboard.writeText(orderText());
             $('order-status').textContent = `已複製，請貼到 Email 寄至 ${SHOP_CONTACT}。`;
         } catch (e) {
-            $('order-status').textContent = '這個瀏覽器不允許自動複製，請改用「用 Email 寄出登記」。';
+            $('order-status').textContent = '這個瀏覽器不允許自動複製，請直接按上面的按鈕送出。';
         }
     });
 
