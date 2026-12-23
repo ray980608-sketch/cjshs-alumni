@@ -137,9 +137,13 @@ function saveMusicState(state) {
 }
 
 function initBackgroundMusic() {
-    const audio = new Audio(new URL(MUSIC_FILE, SITE_ROOT).href);
+    // 校歌頁自己有播放器，就共用同一個，避免兩邊同時出聲
+    let audio = document.getElementById('anthem-audio');
+    if (!audio) {
+        audio = new Audio(new URL(MUSIC_FILE, SITE_ROOT).href);
+        audio.preload = 'none';
+    }
     audio.loop = true;
-    audio.preload = 'none';
 
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -181,12 +185,14 @@ function initBackgroundMusic() {
             audio.play().catch(() => {});
         } else {
             audio.pause();
-            remember();
         }
     });
 
     audio.addEventListener('play', () => { render(); remember(); });
-    audio.addEventListener('pause', render);
+    // 離開頁面時瀏覽器也可能觸發 pause，那不算訪客按下暫停
+    let leaving = false;
+    audio.addEventListener('pause', () => { render(); if (!leaving) remember(); });
+    window.addEventListener('pageshow', () => { leaving = false; });
 
     let lastSaved = 0;
     audio.addEventListener('timeupdate', () => {
@@ -197,6 +203,7 @@ function initBackgroundMusic() {
     // 離開頁面前記下最後的播放秒數
     window.addEventListener('pagehide', () => {
         if (!audio.paused) remember();
+        leaving = true;
     });
 
     // 上一頁的狀態是「播放中」→ 從同一秒接著播

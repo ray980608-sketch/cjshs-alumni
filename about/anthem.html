@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>歷屆校歌 | 台灣長榮中學校友辦公室</title>
-    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body class="sub-page">
 
@@ -236,6 +236,11 @@
                     <p class="lyrics-line-chinese">隆隆校運，與世同長，隆隆校運，與世同長，</p>
                     <p class="lyrics-line-chinese">長榮中學，萬世流芳。長榮中學，萬世流芳。長榮，長榮，長榮！</p>
                 </div>
+                <!-- 和左下角的音符按鈕共用同一個播放器（見 script.js 的 initBackgroundMusic） -->
+                <div class="anthem-player">
+                    <p id="anthem-player-label">聆聽現行校歌</p>
+                    <audio id="anthem-audio" src="../audio/重補修_校歌.m4a" controls preload="metadata" aria-labelledby="anthem-player-label"></audio>
+                </div>
             </div>
 
         </div>
@@ -247,7 +252,7 @@
     <!-- Footer -->
     <div id="site-footer-container"></div>
 
-    <script src="../script.js?v=2"></script>
+    <script src="../script.js?v=3"></script>
     <script>
         // ✨ Tab 切換邏輯
         document.addEventListener('DOMContentLoaded', () => {

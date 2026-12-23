@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校友商場 | 台灣長榮中學校友辦公室</title>
+    <meta name="description" content="長榮鐘樓系列紀念品：筆記本、隨行杯、帆布袋、鑰匙圈等。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500&display=swap">
+    <link rel="stylesheet" href="../style.css?v=4">
+    <link rel="stylesheet" href="shop.css?v=2">
+</head>
+<body class="sub-page">
+
+    <!-- Header (全站同步) -->
+    <div id="site-header-container"></div>
+
+    <section class="shop-hero">
+        <div class="shop-hero-text">
+            <h1>校友商場</h1>
+            <p>把長榮的鐘樓帶在身邊。</p>
+        </div>
+        <img src="../images/shop/full-03-03.webp" alt="印有長榮鐘樓的墨綠隨行杯與白色馬克杯" width="1500" height="1232">
+    </section>
+
+    <main class="shop">
+        <p class="shop-note">商場籌備中．敬請期待：商品圖片目前皆為模擬圖，實際樣式、價格與開放時間以校友辦公室公告為準。</p>
+
+        <div class="shop-bar">
+            <div class="shop-tabs" id="tabs" role="group" aria-label="商品分類"></div>
+            <button type="button" class="shop-cart-btn" id="cart-open">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>
+                購物車 <b id="cart-count">0</b>
+            </button>
+        </div>
+
+        <ul class="shop-grid" id="grid"></ul>
+        <noscript>商場需要開啟 JavaScript 才能顯示商品。</noscript>
+
+        <section class="shop-card-info">
+            <img src="../images/shop/card.webp" alt="數位校友卡示意圖" loading="lazy" width="800" height="800">
+            <div>
+                <h2>想要數位校友卡？</h2>
+                <p>校友卡不在商場販售。填寫申請表單，校友辦公室核對資料後會與您聯絡。</p>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfReACuTGL0OBrjelTUZf4fcYy9G1pAW-LAxiwEV2OMUebGkQ/viewform" target="_blank" rel="noopener">申請數位校友卡</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 商品詳情 -->
+    <dialog class="shop-detail" id="detail" aria-labelledby="detail-name">
+        <button type="button" class="shop-close" data-close aria-label="關閉">✕</button>
+        <div class="shop-detail-photos">
+            <img id="detail-photo" alt="">
+            <div class="shop-thumbs" id="detail-thumbs"></div>
+        </div>
+        <div class="shop-detail-body">
+            <h2 id="detail-name"></h2>
+            <p class="shop-price" id="detail-price"></p>
+            <p id="detail-desc"></p>
+            <p class="shop-small">圖片為模擬圖，實際商品可能略有不同。</p>
+            <button type="button" class="shop-primary" id="detail-add">放入購物車</button>
+        </div>
+    </dialog>
+
+    <!-- 購物車 -->
+    <dialog class="shop-cart" id="cart" aria-labelledby="cart-title">
+        <header>
+            <h2 id="cart-title" tabindex="-1">購物車</h2>
+            <button type="button" class="shop-close" data-close aria-label="關閉購物車">✕</button>
+        </header>
+
+        <div class="shop-cart-empty" id="cart-empty">
+            <p>購物車還是空的。</p>
+            <button type="button" class="shop-primary" data-close>去看看商品</button>
+        </div>
+
+        <div class="shop-cart-main" id="cart-main">
+            <ul id="cart-list"></ul>
+            <button type="button" class="shop-link" id="cart-clear">清空購物車</button>
+
+            <form id="order" class="shop-order">
+                <h3>訂購登記</h3>
+                <p class="shop-small">送出後還不需要付款。校友辦公室會與您聯絡，確認價格、付款與取貨方式。</p>
+                <label>姓名<input name="name" autocomplete="name" required></label>
+                <label>聯絡電話<input name="tel" type="tel" autocomplete="tel" required></label>
+                <label>希望的取貨方式
+                    <select name="pickup"><option>到校領取</option><option>郵寄</option></select>
+                </label>
+                <label>備註（可不填）<textarea name="note" rows="2"></textarea></label>
+            </form>
+        </div>
+
+        <footer id="cart-foot">
+            <p class="shop-total"><span id="cart-qty"></span><strong id="cart-sum"></strong></p>
+            <button type="submit" form="order" class="shop-primary">用 Email 寄出登記</button>
+            <button type="button" class="shop-secondary" id="order-copy">複製登記內容</button>
+            <p class="shop-small" id="order-status" role="status">按下寄出會開啟您的郵件程式，網站不會儲存您填寫的資料。</p>
+        </footer>
+    </dialog>
+
+    <p class="shop-toast" id="toast" role="status"></p>
+
+    <!-- Footer -->
+    <div id="site-footer-container"></div>
+
+    <script src="shop-data.js?v=1"></script>
+    <script src="shop.js?v=1"></script>
+    <script src="../script.js?v=3"></script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 // ==========================================================================
-// 電子書閱讀器：古蹟認獻計劃、母校長榮
+// 電子書閱讀器：古蹟認獻計劃、母校長榮、長中人物誌
 // ==========================================================================
 // 每本書的內頁圖片放在 images/ebook/<代號>/01.webp、02.webp ……
 // 要新增一本書：放好圖片，在 BOOKS 加一筆，再到想放的頁面加連結 ebook.html?book=<代號>。
@@ -30,6 +30,69 @@ const BOOKS = {
         pdf: '../images/ebook/magazine/magazine.pdf',
         back: ['../books.html', '母校長榮'],
         chapters: [['封面', 1], ['編輯室的話、目錄', 2], ['1885 舊樓裡的第一堂課', 4], ['1914 萬校長來了', 7], ['1934 風暴中的校門', 13], ['1973 踮起腳尖的人', 16], ['1993 等了三十多年的大學', 23], ['2026 紅磚還在', 27], ['長榮檔案夾', 30], ['參考資料', 34]]
+    },
+    'people-kuo': {
+        title: '郭泰源｜長中人物誌',
+        pages: 10,
+        pdf: '../images/ebook/people-kuo/kuo.pdf',
+        back: ['../people.html#kuo', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['從游擊區往前走幾步', 3], ['日本球團來了', 4], ['十三年，117 勝', 5], ['回到球場邊', 7], ['年表', 8], ['關於這本書', 9]]
+    },
+    'people-wang': {
+        title: '王金河｜長中人物誌',
+        pages: 10,
+        pdf: '../images/ebook/people-wang/wang.pdf',
+        back: ['../people.html#wang', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['從北門到府城', 3], ['留下來以後', 4], ['一間不收錢的診所', 5], ['讓病人重新做事', 7], ['年表', 8], ['關於這本書', 9]]
+    },
+    'people-xiao': {
+        title: '蕭泰然｜長中人物誌',
+        pages: 10,
+        pdf: '../images/ebook/people-xiao/xiao.pdf',
+        back: ['../people.html#xiao', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['學校裡的音樂，都找他', 3], ['學醫，還是音樂？', 4], ['回不了家的作曲家', 5], ['校史室裡的一張照片', 7], ['年表', 8], ['關於這本書', 9]]
+    },
+    'people-zhang': {
+        title: '張邱東松｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-zhang/zhang.pdf',
+        back: ['../people.html#zhang', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['每一種樂器都想學', 3], ['西裝店裡的樂隊', 4], ['冬夜裡的叫賣聲', 5], ['年表', 6], ['關於這本書', 7]]
+    },
+    'people-guo': {
+        title: '郭芝苑｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-guo/guo.pdf',
+        back: ['../people.html#guo', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['拉不好的小提琴', 3], ['父親點頭之後', 4], ['從民謠寫到交響曲', 5], ['年表', 6], ['關於這本書', 7]]
+    },
+    'people-gao': {
+        title: '高育仁｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-gao/gao.pdf',
+        back: ['../people.html#gao', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['哥哥聽來的消息', 3], ['從法律系到地方法院', 4], ['台南縣長與省議會', 5], ['年表', 6], ['關於這本書', 7]]
+    },
+    'people-su': {
+        title: '蘇南成｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-su/su.pdf',
+        back: ['../people.html#su', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['油條、豆腐和學費', 3], ['播音員、打撈船、報社', 4], ['兩個城市的市長', 5], ['年表', 6], ['關於這本書', 7]]
+    },
+    'people-xu': {
+        title: '許達然｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-xu/xu.pdf',
+        back: ['../people.html#xu', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['貝多芬給的第一名', 3], ['清晨的忠烈祠', 4], ['寫散文的歷史學者', 5], ['年表', 6], ['關於這本書', 7]]
+    },
+    'people-zhu': {
+        title: '朱約信｜長中人物誌',
+        pages: 8,
+        pdf: '../images/ebook/people-zhu/zhu.pdf',
+        back: ['../people.html#zhu', '長中人物誌'],
+        chapters: [['封面', 1], ['開場', 2], ['教會裡學會看譜', 3], ['〈我是神經病〉', 4], ['總有一天，回台南', 5], ['年表', 6], ['關於這本書', 7]]
     }
 };
 
@@ -55,6 +118,7 @@ function startReader() {
     let imgs = [];
     let twoPages = true;  // 是否攤開成兩頁
     let size = '';
+    let sounded = false;  // 這次翻頁是否已經出過聲
     let page = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), book.pages);
 
     const [backHref, backName] = book.back || ['ancient-sites.html', '古蹟認獻計劃'];
@@ -118,8 +182,21 @@ function startReader() {
         });
         loadNear();
         flip.loadFromHTML(leaves);
-        flip.on('flip', e => { page = e.data + 1; update(); });
+        flip.on('flip', e => { page = e.data + 1; rustle(); sounded = false; update(); });
+        flip.on('changeState', e => {
+            if (e.data === 'flipping') rustle();
+            // 用手拖曳：確定有拉起一頁才出聲（封面往前拖不會動）
+            if (e.data === 'user_fold') setTimeout(() => { if (flip.getFlipController().getCalculation()) rustle(); });
+            if (e.data === 'read') sounded = false;
+        });
         update();
+    }
+
+    // 每翻一頁只響一次
+    function rustle() {
+        if (sounded) return;
+        sounded = true;
+        FlipSound.play();
     }
 
     // 只載入目前這頁前後幾頁的圖
@@ -149,7 +226,7 @@ function startReader() {
     }
 
     function goTo(n) {
-        if (n < 1 || n > book.pages) return;
+        if (n < 1 || n > book.pages || visible().includes(n)) return;
         page = n;
         loadNear();
         flip.turnToPage(n - 1);
@@ -178,6 +255,12 @@ function startReader() {
     $('prev').onclick = $('zoom-prev').onclick = () => turn(-1);
     $('next').onclick = $('zoom-next').onclick = () => turn(1);
     $('chapter').onchange = e => goTo(Number(e.target.value));
+    function showSound() {
+        $('sound').setAttribute('aria-pressed', FlipSound.isOn());
+        $('sound').title = FlipSound.isOn() ? '關閉翻頁聲' : '開啟翻頁聲';
+    }
+    $('sound').onclick = () => { if (FlipSound.toggle()) FlipSound.play(); showSound(); };
+    showSound();
     $('zoom').onclick = () => { zoomBox.showModal(); showZoom(); $('zoom-pages').focus(); };
     $('zoom-close').onclick = () => zoomBox.close();
 

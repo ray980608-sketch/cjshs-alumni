@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>長榮人產業地圖 | 台灣長榮中學校友辦公室</title>
     <link rel="stylesheet" href="../style.css?v=2">
-    <link rel="stylesheet" href="industry.css?v=2">
+    <link rel="stylesheet" href="industry.css?v=3">
 </head>
 <body class="sub-page">
 
@@ -34,7 +34,7 @@
             </div>
 
             <div class="ind-chips" id="industry-chips" role="group" aria-label="產業"></div>
-            <p class="ind-hint">點地圖上的縣市，只看當地的店家；再點一次取消。數字是店家數。</p>
+            <p class="ind-hint">地圖上的數字是當地的店家數。想縮小範圍，可以先選產業。</p>
 
             <div class="ind-map-layout">
                 <div class="ind-map">
@@ -47,7 +47,7 @@
                     <p class="ind-credit">縣市界線：內政部政府開放資料</p>
                 </div>
                 <div>
-                    <div class="ind-result-bar">
+                    <div class="ind-result-bar" id="result-bar">
                         <p id="result-title" role="status"></p>
                         <button type="button" class="ind-clear" id="clear-btn" hidden>清除篩選</button>
                     </div>
@@ -93,6 +93,7 @@
             const overseasBtn = document.getElementById('overseas-btn');
             const list = document.getElementById('result-list');
             const empty = document.getElementById('result-empty');
+            const resultBar = document.getElementById('result-bar');
             const title = document.getElementById('result-title');
             const clearBtn = document.getElementById('clear-btn');
             const consultLink = document.getElementById('consult-link');
@@ -119,6 +120,15 @@
             function toggleRegion(name) {
                 region = region === name ? '' : name;
                 render();
+                showResult();
+            }
+
+            // 手機版名單在地圖下方，選完縣市後捲到看得見的位置
+            function showResult() {
+                if (region && resultBar.getBoundingClientRect().top > window.innerHeight * 0.7) {
+                    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    resultBar.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+                }
             }
 
             // 先畫所有縣市的形狀，再畫標籤，文字才不會被隔壁縣市蓋住
@@ -148,7 +158,7 @@
                 labels[area.name] = map.appendChild(g);
             });
             ['', ...TAIWAN_MAP.map(area => area.name), '海外'].forEach(name => regionSelect.add(new Option(name, name)));
-            regionSelect.addEventListener('change', () => { region = regionSelect.value; render(); });
+            regionSelect.addEventListener('change', () => { region = regionSelect.value; render(); showResult(); });
             overseasBtn.addEventListener('click', () => toggleRegion('海外'));
 
             function businessItem(biz) {
@@ -173,7 +183,8 @@
 
             function render() {
                 const inIndustry = ALUMNI_BUSINESSES.filter(b => !industry || b.industry === industry);
-                const shown = inIndustry.filter(b => !region || b.region === region);
+                // 還沒選縣市時不列名單，只顯示提示，避免頁面太長
+                const shown = region ? inIndustry.filter(b => b.region === region) : [];
 
                 chips.querySelectorAll('button').forEach(btn => {
                     btn.setAttribute('aria-pressed', btn.dataset.id === industry);
@@ -191,13 +202,16 @@
                 overseasBtn.setAttribute('aria-pressed', region === '海外');
                 overseasBtn.querySelector('b').textContent = countIn('海外') || '';
                 [...regionSelect.options].forEach(opt => {
-                    opt.textContent = opt.value ? `${opt.value}（${countIn(opt.value)}）` : `所有地區（${inIndustry.length}）`;
+                    opt.textContent = opt.value ? `${opt.value}（${countIn(opt.value)}）` : '請選擇縣市';
                 });
                 regionSelect.value = region;
 
-                title.textContent = `${region || '所有地區'}・${industry ? industryOf(industry).name : '全部產業'}：${shown.length} 家`;
+                title.textContent = region
+                    ? `${region}・${industry ? industryOf(industry).name : '全部產業'}：${shown.length} 家`
+                    : '請點選縣市查看長榮產業地圖';
+                resultBar.classList.toggle('prompt', !region);
                 clearBtn.hidden = !region && !industry;
-                empty.hidden = shown.length > 0;
+                empty.hidden = !region || shown.length > 0;
                 list.replaceChildren(...shown.map(businessItem));
                 consultLink.href = 'industry-consulting.html' + (industry ? `?field=${industry}` : '');
             }

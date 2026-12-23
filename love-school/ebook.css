@@ -36,6 +36,9 @@
 .reader :focus-visible { outline: 3px solid var(--cj-gold); outline-offset: 2px; }
 .reader button:not(.music-toggle)[hidden] { display: none; }
 
+#sound svg { display: block; margin: 2px 0; }
+#sound[aria-pressed="true"] .sound-off, #sound[aria-pressed="false"] .sound-on { display: none; }
+
 .reader-stage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 .book { transition: transform .5s ease; touch-action: none; }
 .book[data-side="front"] { transform: translateX(-25%); }

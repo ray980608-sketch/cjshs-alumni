@@ -290,6 +290,18 @@
     color: var(--cj-green);
 }
 
+/* 還沒選縣市時的提示 */
+.ind-result-bar.prompt {
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 36px 20px;
+    text-align: center;
+    background: #fafcfb;
+    border: 1px dashed rgba(13, 59, 43, 0.3);
+    border-radius: 4px;
+}
+
 .ind-clear {
     padding: 6px 0;
     font: inherit;
