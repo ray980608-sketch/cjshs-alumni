@@ -1,0 +1,81 @@
+/* ==========================================================================
+   古蹟認獻計劃：電子書閱讀器 (ebook.html) 與書架 (ancient-sites.html)
+   ========================================================================== */
+
+/* ---------- 書架 ---------- */
+.shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; margin-top: 36px; }
+.shelf-cover { position: relative; display: block; aspect-ratio: 1500 / 2122; background: #fff; border-radius: 2px 6px 6px 2px; box-shadow: 0 14px 30px rgba(26, 26, 26, .2); transform-origin: left center; transition: transform .35s ease; }
+.shelf-cover img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.shelf-cover::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 7%; background: linear-gradient(90deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .03) 60%, rgba(0, 0, 0, .12)); border-radius: inherit; }
+.shelf-cover:hover { transform: perspective(1200px) rotateY(-14deg); }
+.shelf-cover:focus-visible { outline: 3px solid var(--cj-gold); outline-offset: 5px; }
+.shelf h3 { margin-top: 24px; font-size: 22px; color: var(--cj-green); }
+.shelf p { margin-top: 4px; font-size: 15px; color: #5c5a55; }
+.shelf-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 14px; }
+.shelf-links a { padding: 10px 0; color: var(--cj-green); text-underline-offset: 4px; }
+.shelf-links .shelf-open { padding: 10px 20px; color: #fff; text-decoration: none; background: var(--cj-green); border-radius: 4px; }
+.shelf-links .shelf-open:hover { background: #14553f; }
+
+@media (max-width: 760px) {
+    .shelf { grid-template-columns: 1fr; gap: 32px; }
+    .shelf-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 20px; align-items: center; }
+    .shelf h3 { margin-top: 0; }
+}
+
+/* ---------- 閱讀器 ---------- */
+.reader { display: flex; flex-direction: column; height: 100vh; height: 100dvh; margin: 0; overflow: hidden; background: #ddd7c9; }
+.reader-top { display: flex; align-items: center; gap: 10px 24px; padding: 10px 20px; color: #fff; background: var(--cj-green); }
+.reader-top h1 { flex: 1; min-width: 0; font-size: 18px; font-weight: 700; color: #fff; }
+.reader a { color: inherit; }
+.reader-back { padding: 10px 0; font-size: 15px; text-decoration: none; }
+.reader-back:hover { text-decoration: underline; }
+.reader-tools { display: flex; gap: 8px; }
+.reader button:not(.music-toggle), .reader select, .reader-tools a { min-height: 44px; padding: 8px 14px; font: inherit; font-size: 15px; line-height: 26px; color: #fff; text-decoration: none; white-space: nowrap; background: transparent; border: 1px solid rgba(255, 255, 255, .55); border-radius: 4px; cursor: pointer; }
+.reader select { max-width: 240px; background: var(--cj-green); }
+.reader button:not(.music-toggle):hover:not(:disabled), .reader-tools a:hover { background: rgba(255, 255, 255, .15); }
+.reader :focus-visible { outline: 3px solid var(--cj-gold); outline-offset: 2px; }
+.reader button:not(.music-toggle)[hidden] { display: none; }
+
+.reader-stage { flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
+.book { transition: transform .5s ease; touch-action: none; }
+.book[data-side="front"] { transform: translateX(-25%); }
+.book[data-side="back"] { transform: translateX(25%); }
+.leaf { overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+.leaf img { display: block; width: 100%; height: 100%; user-select: none; pointer-events: none; }
+
+.reader .reader-nav { display: flex; align-items: center; justify-content: center; gap: 20px; padding: 8px 76px calc(8px + env(safe-area-inset-bottom)); }
+.reader-nav p { min-width: 6em; font-size: 16px; text-align: center; font-variant-numeric: tabular-nums; }
+.reader .reader-nav button:not(.music-toggle) { color: #fff; background: var(--cj-green); border-color: var(--cj-green); }
+.reader .reader-nav button:not(.music-toggle):hover:not(:disabled) { background: #14553f; }
+.reader button:not(.music-toggle):disabled { opacity: .4; cursor: default; }
+
+/* ---------- 放大閱讀 ---------- */
+.zoom { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; background: #ddd7c9; border: 0; }
+.zoom[open] { display: flex; flex-direction: column; }
+.zoom-bar { display: flex; justify-content: center; gap: 12px; padding: 10px; background: var(--cj-green); }
+.zoom-pages { flex: 1; min-height: 0; display: flex; gap: 2px; overflow: auto; }
+.zoom-pages img { flex: none; width: 900px; max-width: none !important; height: auto; align-self: flex-start; background: #fff; }
+.zoom-pages img:first-child { margin-left: auto; }
+.zoom-pages img:last-child { margin-right: auto; }
+
+@media (max-width: 860px) {
+    .reader-top { flex-wrap: wrap; padding: 6px 12px 10px; }
+    .reader-tools { width: 100%; }
+    .reader-tools select { flex: 1; min-width: 0; }
+    .reader button:not(.music-toggle), .reader select, .reader-tools a { padding: 8px 11px; }
+    .zoom-pages img { width: 760px; }
+}
+
+/* 手機橫放：高度很少，工具列收成一排 */
+@media (max-height: 480px) {
+    .reader-top { flex-wrap: nowrap; padding: 4px 12px; }
+    .reader-tools { width: auto; }
+    .reader-top h1 { display: none; }
+    .reader-back { flex: 1; }
+    .reader .reader-nav { padding-block: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book, .shelf-cover { transition: none; }
+    .shelf-cover:hover { transform: none; }
+}

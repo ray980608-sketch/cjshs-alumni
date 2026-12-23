@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>電子書 | 台灣長榮中學校友辦公室</title>
+    <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="ebook.css?v=1">
+</head>
+<body class="reader">
+
+    <header class="reader-top">
+        <a class="reader-back" id="back" href="ancient-sites.html">← 古蹟認獻計劃</a>
+        <h1 id="book-title"></h1>
+        <div class="reader-tools">
+            <select id="chapter" aria-label="跳到章節"></select>
+            <button type="button" id="zoom">放大</button>
+            <button type="button" id="full">全螢幕</button>
+            <a id="pdf" target="_blank" rel="noopener">PDF</a>
+        </div>
+    </header>
+
+    <main class="reader-stage" id="stage" aria-label="電子書內頁"></main>
+
+    <nav class="reader-nav" aria-label="翻頁">
+        <button type="button" id="prev">上一頁</button>
+        <p id="count" aria-live="polite"></p>
+        <button type="button" id="next">下一頁</button>
+    </nav>
+
+    <!-- 放大閱讀 -->
+    <dialog class="zoom" id="zoom-box" aria-label="放大閱讀">
+        <div class="zoom-bar">
+            <button type="button" id="zoom-prev">上一頁</button>
+            <button type="button" id="zoom-next">下一頁</button>
+            <button type="button" id="zoom-close">關閉</button>
+        </div>
+        <div class="zoom-pages" id="zoom-pages" tabindex="0"></div>
+    </dialog>
+
+    <noscript>這本電子書需要開啟 JavaScript。您也可以到<a href="ancient-sites.html">古蹟認獻計劃</a>或<a href="../books.html">母校長榮</a>閱讀。</noscript>
+
+    <script src="page-flip.js?v=1"></script>
+    <script src="ebook.js?v=2"></script>
+    <script src="../script.js?v=2"></script>
+</body>
+</html>

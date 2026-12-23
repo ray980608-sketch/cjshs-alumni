@@ -3,70 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>長中歷史故事 | 長榮校友辦公室</title>
+    <title>長中歷史故事 | 台灣長榮中學校友辦公室</title>
+    <meta name="description" content="長榮中學的建築、歷任校長與校史大事記，一篇一個故事。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&display=swap">
     <link rel="stylesheet" href="../style.css?v=2">
+    <link rel="stylesheet" href="../books.css?v=2">
+    <link rel="stylesheet" href="story.css?v=1">
 </head>
 <body class="sub-page">
 
     <div id="site-header-container"></div>
 
-    <main class="stories-compact-container">
-        <!-- 頁面頂部簡短標題 -->
-        <section class="compact-intro">
-            <h1 class="page-title">長中歷史故事</h1>
-            <p class="page-subtitle">點選故事探索百年校園的記憶與風華</p>
-        </section>
-
-        
-
-        <!-- 高密度故事清單 -->
+    <main class="mag story story-index">
+        <header class="story-index-head">
+            <div>
+                <h1><span>長中</span><span>歷史故事</span></h1>
+                <p>老房子怎麼蓋的，校長們怎麼撐過難關，球隊又怎麼踢到日本。十三篇故事，從 1885 年說起。</p>
+            </div>
+            <img src="../images/cjshs-alumni-new.png" alt="長榮中學行政大樓與噴水池">
+        </header>
+        <div class="category-filter" aria-label="故事分類">
+            <button type="button" class="filter-btn active" data-category="all">全部</button>
+            <button type="button" class="filter-btn" data-category="building">建築</button>
+            <button type="button" class="filter-btn" data-category="person">歷任校長</button>
+            <button type="button" class="filter-btn" data-category="event">大事記</button>
+        </div>
         <div class="story-list">
-
-            <!-- 頂部快速分類篩選按鈕 -->
-<div class="category-filter">
-    <button class="filter-btn active" data-category="all">全部故事</button>
-    <button class="filter-btn" data-category="building">🏛️ 建築與大樓</button>
-    <button class="filter-btn" data-category="person">🎓 歷任校長</button>
-    <button class="filter-btn" data-category="event">📜 校史大事記</button>
-</div>
-
-<!-- 高密度故事清單 -->
-<div class="story-list">
-
-    
-
-    
-    <!-- 故事 1：蘇進安校長 (data-category="person") -->
-<a href="../cjshs-story/story-principal-01.html" class="story-item" data-category="person">
-    <div class="story-item-left">
-        <span class="story-badge badge-person">🎓 校長</span>
-        <div class="story-item-text">
-            <h3 class="story-item-title">追憶蘇進安校長：挽救長中危機與創辦長榮大學的傳奇</h3>
-            <span class="story-item-date">1973-1999 在任 · 蔡忠雄前校長 著</span>
+        <a href="story-event-01.html" class="story-item" data-category="event">
+            <span class="story-when">1885</span>
+            <div>
+                <p class="story-kind">大事記</p>
+                <h2>長榮大事記：1885 到 2026</h2>
+                <p>從清朝開學到 141 週年校慶，一次看完長榮的重要時刻。</p>
+            </div>
+        </a>
+        <a href="story-building-01.html" class="story-item" data-category="building">
+            <img src="../images/story/hall-back.jpg" alt="" loading="lazy">
+            <div>
+                <p class="story-kind">建築</p>
+                <h2>講堂：兩位師傅，一人蓋一層</h2>
+                <p>樓上樓下的拱圈為什麼不一樣？一場沒有分出勝負的比試。</p>
+            </div>
+        </a>
+        <a href="story-event-03.html" class="story-item" data-category="event">
+            <img src="../images/story/team-1940.jpg" alt="" loading="lazy">
+            <div>
+                <p class="story-kind">大事記</p>
+                <h2>1940，踢進甲子園的夏天</h2>
+                <p>三場比賽攻進十六球，長榮少年代表台灣渡海出賽。</p>
+            </div>
+        </a>
+        <a href="story-principal-03.html" class="story-item" data-category="person">
+            <img src="../images/story/principal-yu-rao-li.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">歷任校長</p>
+                <h2>余饒理：為一所中學渡海而來</h2>
+                <p>首任校長辭去倫敦教職，從十個學生開始辦學。</p>
+            </div>
+        </a>
+        <a href="story-principal-02.html" class="story-item" data-category="person">
+            <img src="../images/edward-band.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">歷任校長</p>
+                <h2>敬愛的萬能校長：萬榮華</h2>
+                <p>牧師、數學家、運動家、教育家，還有他自費蓋的紅磚宿舍。</p>
+            </div>
+        </a>
+        <a href="story-event-02.html" class="story-item" data-category="event">
+            <img src="../images/story/lin-mao-sheng.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">大事記</p>
+                <h2>十萬圓：七百人替一所學校籌錢</h2>
+                <p>林茂生發起募款，兩年後，學校終於跨過立案的門檻。</p>
+            </div>
+        </a>
+        <a href="story-event-04.html" class="story-item" data-category="event">
+            <span class="story-when">1947</span>
+            <div>
+                <p class="story-kind">大事記</p>
+                <h2>一張牛皮縫出來的橄欖球</h2>
+                <p>買不到球，就自己縫一顆。十九年後，他們擋下了建中的二十連霸。</p>
+            </div>
+        </a>
+        <a href="story-principal-04.html" class="story-item" data-category="person">
+            <img src="../images/story/principal-zhao-tian-ci.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">歷任校長</p>
+                <h2>趙天慈與戴明福：戰後的重建</h2>
+                <p>發不出薪水的年代，兩位校友校長撐起了學校。</p>
+            </div>
+        </a>
+        <a href="story-event-05.html" class="story-item" data-category="event">
+            <span class="story-when">1945</span>
+            <div>
+                <p class="story-kind">大事記</p>
+                <h2>校歌是怎麼來的</h2>
+                <p>寫下校歌的人，曾是晚飯後還在練琴的長榮學生。</p>
+            </div>
+        </a>
+        <a href="story-principal-01.html" class="story-item" data-category="person">
+            <img src="../images/su-jin-an.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">歷任校長</p>
+                <h2>追憶蘇進安校長二三事</h2>
+                <p>接下只剩七百人的學校，最後辦起一所大學。文／蔡忠雄</p>
+            </div>
+        </a>
+        <a href="story-building-02.html" class="story-item" data-category="building">
+            <img src="../images/story/dorm-guangyan.jpg" alt="" loading="lazy">
+            <div>
+                <p class="story-kind">建築</p>
+                <h2>走一圈，認識校園裡的老房子</h2>
+                <p>榮華館、學寮、椰林藝廊、校牧室，每一棟都有來歷。</p>
+            </div>
+        </a>
+        <a href="story-building-03.html" class="story-item" data-category="building">
+            <img src="../images/story/stand-2026.jpg" alt="" loading="lazy">
+            <div>
+                <p class="story-kind">建築</p>
+                <h2>校友留下的石碑與看台</h2>
+                <p>1938 年的十字架，1965 年的紅磚看台，都是畢業生送的。</p>
+            </div>
+        </a>
+        <a href="story-principals.html" class="story-item" data-category="person">
+            <img src="../images/story/principal-cai-zhong-xiong.jpg" alt="" class="is-face" loading="lazy">
+            <div>
+                <p class="story-kind">歷任校長</p>
+                <h2>從余饒理到許德勝：歷任校長</h2>
+                <p>十一位校長的任期與事蹟，一頁看完。</p>
+            </div>
+        </a>
         </div>
-    </div>
-    <span class="story-arrow">➔</span>
-</a>
-
-    <!-- 故事 2：萬榮華校長 (data-category="person") -->
-<a href="../cjshs-story/story-principal-02.html" class="story-item" data-category="person">
-    <div class="story-item-left">
-        <span class="story-badge badge-person">🎓 校長</span>
-        <div class="story-item-text">
-            <h3 class="story-item-title">敬愛的萬能校長：萬榮華校長與台灣足球的引路人</h3>
-            <span class="story-item-date">1914-1940 在任 · 萬能校長與市定古蹟校公館</span>
-        </div>
-    </div>
-    <span class="story-arrow">➔</span>
-</a>
-
-</div>
     </main>
 
-    
-
     <div id="site-footer-container"></div>
-
     <script src="../script.js?v=2"></script>
 </body>
 </html>

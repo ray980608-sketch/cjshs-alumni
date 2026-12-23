@@ -1,0 +1,104 @@
+/* ==========================================================================
+   長中歷史故事 專用樣式（基礎文字與配色沿用 books.css）
+   ========================================================================== */
+.story { max-width: 1120px; }
+.story-crumb { margin-bottom: 26px; font-size: 15px; }
+.story-crumb a { display: inline-block; padding: 6px 0; }
+
+/* ---------- 文章開頭 ---------- */
+.story-head { max-width: 860px; }
+.story-head h1 { font-size: clamp(36px, 5.6vw, 64px); font-weight: 900; line-height: 1.3; color: var(--cj-green); }
+.story-meta { margin-top: 14px; font-size: 15px; color: #5c5a55; }
+.story-hero { margin: 40px 0 0; }
+.story-hero img { max-height: 620px; object-fit: cover; }
+.story-hero.is-small { max-width: 763px; }
+
+/* ---------- 內文 ---------- */
+.story-grid { display: grid; grid-template-columns: minmax(0, 660px) minmax(0, 1fr); column-gap: 72px; margin-top: 48px; align-items: start; }
+.story-text h2 { margin: 46px 0 12px; font-size: 27px; font-weight: 700; line-height: 1.5; color: var(--cj-green); }
+.story-text h2:first-child { margin-top: 0; }
+.story-text p + p { margin-top: 1em; }
+.story-text figure { margin: 36px 0; }
+.story-side > * + * { margin-top: 36px; }
+.story-side .mag-fact { margin-top: 0; }
+.story-side * + .mag-fact { margin-top: 36px; }
+.story-portrait { max-width: 220px; }
+.story-end { max-width: 660px; margin-top: 64px; font-size: 15px; }
+.story-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin-top: 56px; padding-top: 22px; border-top: 3px solid var(--cj-green); }
+.story-next h2 { grid-column: 1 / -1; font-size: 24px; color: var(--cj-green); }
+.story-next a { padding: 16px 0; font-family: var(--serif); font-size: 20px; font-weight: 700; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.story-next a:hover { text-decoration: underline; }
+
+/* ---------- 歷任校長 ---------- */
+.story-people { margin-top: 48px; border-top: 3px solid var(--cj-green); }
+.story-person { display: grid; grid-template-columns: 150px 210px minmax(0, 1fr); gap: 36px; padding: 32px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.story-person h2 { font-size: 30px; line-height: 1.4; color: var(--cj-green); }
+.story-years { font-family: var(--serif); font-size: 21px; font-weight: 700; color: var(--brick); }
+.story-person p + p { margin-top: .7em; }
+.story-person .story-years + p { margin-top: 4px; font-size: 15px; color: #5c5a55; }
+.story-person:not(:has(img)) > div:first-child { grid-column: 1 / 3; padding-left: 186px; }
+
+/* ---------- 大事年表 ---------- */
+.story-era { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px; margin-top: 64px; padding-top: 22px; border-top: 3px solid var(--cj-green); }
+.story-era h2 { font-size: 30px; line-height: 1.45; color: var(--cj-green); }
+.story-era header p { margin-top: 8px; font-size: 15px; line-height: 1.8; color: #5c5a55; }
+.story-era dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); padding: 13px 0; border-bottom: 1px solid var(--rule); }
+.story-era dt { font-family: var(--serif); font-size: 23px; font-weight: 900; line-height: 1.4; color: var(--brick); }
+.story-jump { display: flex; flex-wrap: wrap; gap: 6px 24px; margin-top: 28px; }
+.story-jump a { padding: 8px 0; }
+
+/* ---------- 原有兩篇校長文章 ---------- */
+.story-classic .article-body { max-width: 720px; margin-top: 44px; font-size: 17px; line-height: 1.95; }
+.story-classic .article-body h2 { margin: 56px 0 14px; padding: 0; font-size: 32px; line-height: 1.5; color: var(--cj-green); border: 0; }
+.story-classic .article-body h3 { margin: 44px 0 12px; padding: 0; font-size: 26px; line-height: 1.5; color: var(--cj-green); border: 0; }
+.story-classic .article-body h4 { margin: 34px 0 10px; font-family: var(--serif); font-size: 21px; line-height: 1.6; color: var(--brick); }
+.story-classic .article-body p { margin: 0 0 1em; }
+.story-classic .article-body ul { margin: 0 0 1.4em; padding-left: 1.3em; }
+.story-classic .article-body li { margin-bottom: .5em; }
+.story-classic .article-body blockquote { margin: 0 0 36px; padding: 0; font-family: var(--serif); font-size: 23px; font-weight: 700; line-height: 1.75; color: var(--brick); background: none; border: 0; }
+.story-classic .poster-box { max-width: none; margin: 36px 0; padding: 0; background: none; border: 0; box-shadow: none; }
+.story-classic .album-action-box { margin-top: 48px; text-align: left; }
+.story-classic .story-hero { max-width: 720px; }
+
+/* ---------- 故事列表 ---------- */
+.story-index-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: end; }
+.story-index-head h1 { font-size: clamp(44px, 6.4vw, 78px); font-weight: 900; line-height: 1.25; color: var(--cj-green); }
+.story-index-head h1 span { display: block; }
+.story-index-head p { max-width: 24em; margin-top: 18px; }
+.story-index .category-filter { flex-wrap: wrap; gap: 10px; margin: 52px 0 0; padding: 0 0 20px; overflow: visible; border-bottom: 3px solid var(--cj-green); }
+.story-index .filter-btn { min-height: 44px; padding: 8px 18px; font-family: inherit; font-size: 16px; color: var(--cj-green); background: transparent; border: 1px solid var(--cj-green); border-radius: 4px; }
+.story-index .filter-btn:hover { color: var(--cj-green); background: rgba(13, 59, 43, .08); border-color: var(--cj-green); }
+.story-index .filter-btn.active { color: #fff; background: var(--cj-green); }
+.story-index .filter-btn:focus-visible { outline: 3px solid var(--cj-gold); outline-offset: 3px; }
+.story-index .story-list { gap: 0; }
+.story-index .story-item { align-items: center; justify-content: flex-start; gap: 36px; padding: 26px 0; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; }
+.story-index .story-item:hover { background: none; transform: none; }
+.story-index .story-item img { flex: 0 0 220px; width: 220px; height: 148px; object-fit: cover; }
+.story-index .story-item img.is-face { object-position: 50% 22%; }
+.story-index .story-when { flex: 0 0 220px; height: 148px; display: grid; place-items: center; font-family: var(--serif); font-size: 46px; font-weight: 900; color: #fff; background: var(--brick); }
+.story-index .story-item h2 { margin: 2px 0 6px; font-size: 26px; font-weight: 700; line-height: 1.45; color: var(--cj-green); }
+.story-index .story-item:hover h2 { color: var(--brick); }
+.story-index .story-kind { font-size: 14px; font-weight: 700; color: var(--brick); }
+
+@media (max-width: 900px) {
+    .story-index-head, .story-grid, .story-era { grid-template-columns: minmax(0, 1fr); }
+    .story-index-head { gap: 28px; }
+    .story-side { margin-top: 40px; }
+    .story-era { gap: 18px; margin-top: 52px; }
+    .story-person { grid-template-columns: 110px minmax(0, 1fr); gap: 16px 20px; }
+    .story-person > div:last-child { grid-column: 1 / -1; }
+    .story-person:not(:has(img)) > div:first-child { grid-column: 1 / -1; padding-left: 0; }
+}
+
+@media (max-width: 600px) {
+    .story-next { grid-template-columns: 1fr; }
+    .story-index .story-item { align-items: flex-start; gap: 16px; padding: 20px 0; }
+    .story-index .story-item img, .story-index .story-when { flex-basis: 104px; width: 104px; height: 104px; }
+    .story-index .story-when { font-size: 28px; }
+    .story-index .story-item h2 { font-size: 20px; }
+    .story-index .story-item p:last-child { font-size: 15px; line-height: 1.75; }
+    .story-era dl > div { grid-template-columns: 70px minmax(0, 1fr); }
+    .story-era dt { font-size: 20px; }
+}
+
+.story-classic .story-head { max-width: none; }

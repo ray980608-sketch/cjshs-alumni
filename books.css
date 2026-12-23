@@ -85,6 +85,10 @@ html { scroll-behavior: smooth; }
 .mag-contents strong { display: block; font-family: var(--serif); font-size: 20px; color: var(--text-dark); }
 .mag-contents a:hover strong { color: var(--brick); }
 
+/* 電子書入口 */
+.mag-contents .mag-ebook { flex: none; min-height: 0; display: block; margin-bottom: 28px; padding: 14px 20px; font-size: 18px; font-weight: 700; text-align: center; color: #fff; background: var(--cj-green); border-radius: 4px; }
+.mag-contents .mag-ebook:hover { background: #14553f; }
+
 .mag-editor {
     display: grid;
     grid-template-columns: 200px minmax(0, 660px);
