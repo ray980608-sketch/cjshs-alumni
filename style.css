@@ -1817,6 +1817,11 @@ body {
     letter-spacing: 2px;
     line-height: 1.8;
 }
+/* 每個 span 是一個樂句，換行只會發生在樂句之間 */
+.lyrics-line-chinese span {
+    display: inline-block;
+    white-space: nowrap;
+}
 
 /* 歌詞下方的校歌播放器 */
 .anthem-player {
@@ -1841,7 +1846,23 @@ body {
     .anthem-lyrics-bilingual {
         grid-template-columns: 1fr;
         gap: 20px;
+        padding: 0;
     }
+    /* 縮小內距與字距，讓最長的日文歌詞也能排在同一行 */
+    .lyrics-column { padding: 20px 16px; }
+    .lyrics-column .lyrics-line {
+        font-size: clamp(14px, 4.2vw, 16px);
+        letter-spacing: 1px;
+    }
+    .anthem-meta-header { margin-bottom: 25px; }
+    .anthem-era-tag { letter-spacing: 1px; }
+    .anthem-author { letter-spacing: 0; }
+    .anthem-single-column {
+        padding: 0 0 30px;
+        gap: 22px;
+    }
+    .lyrics-line-chinese { line-height: 1.7; }
+    .lyrics-line-chinese span { display: block; }
 }
 /* ==========================================================================
    Section 8: 極簡分塊幹部頁面 (Clean & Modern Grouping)
