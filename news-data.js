@@ -5,7 +5,7 @@ const newsData = [
         title: "長榮中學創校141週年校慶 跨越六十載的情誼揭牌與《尋找湯德章》教育公播版贈影傳承",
         date: "2026.09.21",
         category: "活動紀錄",
-        imgUrl: "images/711489640.jpg",
+        imgUrl: "images/news-141.jpg",
         posterUrl: null,                         // 無海報
         detailUrl: "./news-record/news1.html",
 
@@ -16,7 +16,7 @@ const newsData = [
         title: "CEO聯誼活動 圓滿成功！",
         date: "2026.07.31",
         category: "活動紀錄",
-        imgUrl: "images/IMG_3446.JPG",
+        imgUrl: "images/news-ceo.jpg",
         posterUrl: "images/0717-poster.jpg",      // 活動海報
         detailUrl: "./news-record/news2.html",
 
