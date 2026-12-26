@@ -27,7 +27,7 @@ const newsData = [
         title: "「我是長榮人—星火計畫」正式啟航",
         date: "2026.06.01",
         category: "計畫公告",
-        imgUrl: "images/cjshs-alumni.jpg",      // 卡片封面圖 (內文第一張大图共用)
+        imgUrl: "images/cjshs-alumni.jpg",      // 卡片封面圖 (內文第一張大圖共用)
         posterUrl: null,    // 活動海報 (若無可寫 null)
         detailUrl: "./news-record/news3.html",                 // 獨立頁面連結 (或 news-detail.html?id=1)
                                  

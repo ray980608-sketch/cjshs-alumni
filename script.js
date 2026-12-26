@@ -220,6 +220,99 @@ function initBackgroundMusic() {
 }
 
 // ==========================================================================
+// 6. 中文換行：只在詞和詞之間換行，不把「校長」拆成「校／長」
+// ==========================================================================
+// 瀏覽器預設任何兩個中文字之間都能換行。這裡先請瀏覽器斷詞，在詞的交界放 <wbr>
+// （可以換行的位置），再用 keep-all 禁止其他地方換行。舊瀏覽器不支援就維持原樣。
+
+// 不能拆開的專有名詞。瀏覽器斷錯的詞，加在這裡就好
+const KEEP_WORDS = [
+    '長榮中學', '長榮大學', '長榮人', '長榮', '長中', '校友辦公室', '校友會', '校友服務', '傑出校友',
+    '芳名錄', '名錄', '名單', '人物誌', '電子書', '新樓醫院', '長老教會', '禮拜堂', '校牧室', '榮華館', '星火計畫',
+    '認獻計劃', '家長會', '理監事', '監理事', '執行長', '總幹事', '同學會', '園遊會', '運動週', '聯誼會', '校歌',
+    '學弟妹', '學長姐', '生態圈', '引路人', '大事記', '三十多年', '十萬圓', '萬能校長', '加藤長太郎', '府城', '臺南', '台南', '台灣', '臺灣', '甲子園',
+    '高師大', '萬校長', '版型', '量身打造', '豬頭皮', '拉赫曼尼諾夫', '鳳飛飛', '賴和',
+    '蕭泰然', '林茂生', '萬榮華', '鄧秋松', '余饒理', '蘇進安', '許德勝', '趙天慈', '戴明福', '周慶淵', '蕭茂卿',
+    '郭泰源', '王金河', '張邱東松', '郭芝苑', '高育仁', '蘇南成', '許達然', '朱約信', '洪南海', '林明徳', '甘為霖', '賣肉粽', '燒肉粽'
+];
+const KEEP_PATTERN = new RegExp(`(${[...KEEP_WORDS].sort((a, b) => b.length - a.length).join('|')})`);
+const HAN = /^\p{Script=Han}+$/u;
+const LEADING_CHARS = '在把被將從對向跟和與及或為以由讓請到於再也都就還不沒很最更每各第這那一二三四五六七八九十兩幾本該';
+
+function splitWords(text, segmenter) {
+    const words = text.split(KEEP_PATTERN).flatMap((part, i) =>
+        i % 2 ? [part] : Array.from(segmenter.segment(part), s => s.segment));
+
+    // 單獨一個字會黏著前後的詞：「在、把、不…」跟後面，其他（的、了、裡…）跟前面
+    const chunks = [];
+    let glueNext = false;
+    words.forEach(word => {
+        const isWord = /^[\p{L}\p{N}]/u.test(word);
+        const last = chunks.length - 1;
+        const isTail = word.length === 1 && HAN.test(word) && !LEADING_CHARS.includes(word)
+            && last >= 0 && /\p{Script=Han}$/u.test(chunks[last]) && chunks[last].length < 6;
+
+        if (last >= 0 && isWord && (glueNext || isTail)) chunks[last] += word;
+        else chunks.push(word);
+        glueNext = isWord && (/^\d+$/.test(word) || (word.length === 1 && LEADING_CHARS.includes(word)));
+    });
+    return chunks;
+}
+
+function initWordWrap() {
+    if (!('Segmenter' in Intl)) return;
+
+    const segmenter = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+    const done = new WeakSet();
+    const canBreak = (a, b) => /[\p{L}\p{N}]$/u.test(a) && /^[\p{L}\p{N}]/u.test(b);
+
+    function wrapWords(root) {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const texts = [];
+        while (walker.nextNode()) texts.push(walker.currentNode);
+
+        texts.forEach(node => {
+            if (done.has(node) || !/\p{Script=Han}{2}/u.test(node.data)) return;
+            if (node.parentElement.closest('script, style, svg, textarea, select, title')) return;
+
+            const pieces = document.createDocumentFragment();
+            let buffer = '';
+            const flush = () => {
+                const piece = document.createTextNode(buffer);
+                done.add(piece);
+                pieces.append(piece);
+            };
+            splitWords(node.data, segmenter).forEach(chunk => {
+                if (buffer && canBreak(buffer, chunk)) {
+                    flush();
+                    pieces.append(document.createElement('wbr'));
+                    buffer = '';
+                }
+                buffer += chunk;
+            });
+            flush();
+            node.replaceWith(pieces);
+        });
+    }
+
+    const style = document.createElement('style');
+    style.textContent = `
+        body, body * { word-break: keep-all !important; overflow-wrap: anywhere !important; }
+        h1, h2, h3, h4 { text-wrap: balance; }
+        p, li { text-wrap: pretty; }`;
+    document.head.append(style);
+
+    wrapWords(document.body);
+    // 導覽列、頁尾、最新消息等後來才放進頁面的文字
+    new MutationObserver(changes => changes.forEach(change =>
+        change.addedNodes.forEach(node => {
+            if (node.nodeType === Node.ELEMENT_NODE && node.isConnected) wrapWords(node);
+            else if (node.nodeType === Node.TEXT_NODE && node.isConnected && !done.has(node)) wrapWords(node.parentElement);
+        })
+    )).observe(document.body, { childList: true, subtree: true });
+}
+
+// ==========================================================================
 // 啟動
 // ==========================================================================
 document.addEventListener('DOMContentLoaded', () => {
@@ -230,6 +323,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderIndexNews();
     initStoryFilter();
     initBackgroundMusic();
+    initWordWrap();
 });
 
 // 從電腦版切換到手機寬度時，補綁定手機選單

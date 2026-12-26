@@ -359,7 +359,7 @@ body {
 .visions-header {
     flex: 0 0 240px; /* 固定寬度，不隨畫面縮放變形 */
     position: sticky;
-    top: 140px;      /* 滾動時標題可以优雅地定在畫面上 */
+    top: 140px;      /* 滾動時標題可以優雅地定在畫面上 */
 }
 
 .visions-header .vision-tag {
